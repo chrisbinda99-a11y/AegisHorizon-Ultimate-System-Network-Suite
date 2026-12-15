@@ -281,7 +281,9 @@ namespace AegisHorizon
             try
             {
                 Log("Starte DISM /Online /Cleanup-Image /CheckHealth...");
-                string output = await SecurityEngine.RunSystemCommandAsync("DISM.exe", "/Online /Cleanup-Image /CheckHealth");
+                string dismExe = Path.Combine(Environment.SystemDirectory, "DISM.exe");
+                if (!File.Exists(dismExe)) dismExe = "DISM.exe";
+                string output = await SecurityEngine.RunSystemCommandAsync(dismExe, "/Online /Cleanup-Image /CheckHealth");
                 Log(output);
             }
             catch (Exception ex)
@@ -302,7 +304,9 @@ namespace AegisHorizon
             try
             {
                 Log("Starte sicheres SSD-TRIM (Optimize-Volume -DriveLetter C -ReTrim)...");
-                string output = await SecurityEngine.RunSystemCommandAsync("powershell.exe", "-NoProfile -Command \"Optimize-Volume -DriveLetter C -ReTrim -Verbose\"");
+                string psExe = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
+                if (!File.Exists(psExe)) psExe = "powershell.exe";
+                string output = await SecurityEngine.RunSystemCommandAsync(psExe, "-NoProfile -Command \"Optimize-Volume -DriveLetter C -ReTrim -Verbose\"");
                 Log(output);
             }
             catch (Exception ex)
@@ -339,8 +343,18 @@ namespace AegisHorizon
 
         private void BtnOpenBackupFolder_Click(object sender, RoutedEventArgs e)
         {
-            Directory.CreateDirectory(SecurityEngine.BackupDirectory);
-            Process.Start(new ProcessStartInfo { FileName = "explorer.exe", Arguments = SecurityEngine.BackupDirectory, UseShellExecute = true });
+            try
+            {
+                Directory.CreateDirectory(SecurityEngine.BackupDirectory);
+                string explorerExe = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+                if (!File.Exists(explorerExe)) explorerExe = "explorer.exe";
+                Process.Start(new ProcessStartInfo { FileName = explorerExe, Arguments = $"\"{SecurityEngine.BackupDirectory}\"", UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Log("FEHLER Backup-Ordner: " + ex.Message);
+                MessageBox.Show(ex.Message, "Ordner konnte nicht geöffnet werden", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
 
         private void ChkAutostart_Changed(object sender, RoutedEventArgs e)

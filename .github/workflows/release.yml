@@ -40,14 +40,72 @@ jobs:
           npx --yes tsx --test src/core/suite.test.ts
           pwsh -File tools/github-clean/clean_for_github.ps1
 
-      - name: Build Portable EXE, Native WPF EXE, Setup EXE, SHA256SUMS & SBOM
+      - name: Build Portable EXE, Setup EXE, Native WPF EXE, SHA256SUMS & SBOM
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
           $ver = if ($tag -match '^v(.+)$') { $Matches[1] } else { "1.0.0" }
-          pwsh -File native-wpf/CREATE_NATIVE_WPF_EXE.ps1 -Version $ver
           pwsh -File build-exe/build_exe.ps1 -Version $ver
+          pwsh -File native-wpf/CREATE_NATIVE_WPF_EXE.ps1 -Version $ver
           pwsh -File release/verify_release.ps1
+
+      - name: Verify Built Single-File EXEs & Smoke-Test Startup (No 0x80070003)
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $ver = if ($tag -match '^v(.+)$') { $Matches[1] } else { "1.0.0" }
+          $expected = @(
+            "dist/AegisHorizon_v${ver}_Portable_x64.exe",
+            "dist/AegisHorizon_v${ver}_NativeWPF_x64.exe",
+            "dist/AegisHorizon_v${ver}_Setup_x64.exe"
+          )
+          foreach ($f in $expected) {
+            if (-not (Test-Path $f)) { throw "Fehlendes Build-Artefakt: $f" }
+            $sizeMb = [math]::Round((Get-Item $f).Length / 1MB, 2)
+            Write-Host "OK: $f ($sizeMb MB)"
+          }
+          $sums = Get-Content "dist/SHA256SUMS.txt" -Raw
+          foreach ($name in @("AegisHorizon_v${ver}_Portable_x64.exe", "AegisHorizon_v${ver}_NativeWPF_x64.exe", "AegisHorizon_v${ver}_Setup_x64.exe")) {
+            if ($sums -notmatch [regex]::Escape($name)) { throw "SHA256SUMS.txt enthält keinen Eintrag für $name" }
+          }
+
+          $crashLog = Join-Path $env:LOCALAPPDATA "AegisHorizon\crash.log"
+          if (Test-Path $crashLog) { Remove-Item $crashLog -Force }
+
+          # Smoke-Test Native WPF EXE standalone (copied outside repo dist to ensure 0 external path dependency)
+          $smokeDir = Join-Path $env:RUNNER_TEMP "smoke_isolated"
+          New-Item -ItemType Directory -Force -Path $smokeDir | Out-Null
+          $nativeIso = Join-Path $smokeDir "AegisHorizon_Native.exe"
+          Copy-Item "dist/AegisHorizon_v${ver}_NativeWPF_x64.exe" $nativeIso -Force
+          $pNat = Start-Process -FilePath $nativeIso -ArgumentList "--minimized" -PassThru
+          Start-Sleep -Seconds 4
+          if ($pNat.HasExited -and $pNat.ExitCode -ne 0) {
+            if (Test-Path $crashLog) { Get-Content $crashLog | Write-Host }
+            throw "NativeWPF EXE beendete sich mit Fehlercode $($pNat.ExitCode)"
+          }
+          if (-not $pNat.HasExited) { Stop-Process -Id $pNat.Id -Force }
+
+          # Smoke-Test WebView2 Portable EXE standalone in isolated directory
+          $portIso = Join-Path $smokeDir "AegisHorizon_Portable.exe"
+          Copy-Item "dist/AegisHorizon_v${ver}_Portable_x64.exe" $portIso -Force
+          $pPort = Start-Process -FilePath $portIso -PassThru
+          Start-Sleep -Seconds 5
+          if ($pPort.HasExited -and $pPort.ExitCode -ne 0) {
+            if (Test-Path $crashLog) { Get-Content $crashLog | Write-Host }
+            throw "Portable EXE beendete sich mit Fehlercode $($pPort.ExitCode)"
+          }
+          if (-not $pPort.HasExited) { Stop-Process -Id $pPort.Id -Force }
+
+          $extractedIndex = Join-Path $env:LOCALAPPDATA "AegisHorizon\ui\${ver}\index.html"
+          if (-not (Test-Path $extractedIndex)) {
+            if (Test-Path $crashLog) { Get-Content $crashLog | Write-Host }
+            throw "Eingebettete Web-UI wurde nicht nach $extractedIndex entpackt!"
+          }
+          if (Test-Path $crashLog) {
+            $logContent = Get-Content $crashLog -Raw
+            throw "Unerwartetes crash.log beim Smoke-Test erzeugt:`n$logContent"
+          }
+          Write-Host "Smoke-Test bestanden: Beide Single-File-EXEs starten isoliert ohne Pfad-Fehler."
 
       - name: Generate GitHub Build Provenance Attestation
         uses: actions/attest-build-provenance@v2

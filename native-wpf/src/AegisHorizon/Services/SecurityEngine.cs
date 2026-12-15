@@ -104,9 +104,22 @@ namespace AegisHorizon.Services
             catch { return false; }
         }
 
-        public static bool RestartAsAdministrator()
+        private static string? ResolveCurrentExePath()
         {
             string? exe = Environment.ProcessPath;
+            if (!string.IsNullOrWhiteSpace(exe) && File.Exists(exe)) return exe;
+            try
+            {
+                string? modulePath = Process.GetCurrentProcess().MainModule?.FileName;
+                if (!string.IsNullOrWhiteSpace(modulePath) && File.Exists(modulePath)) return modulePath;
+            }
+            catch { }
+            return null;
+        }
+
+        public static bool RestartAsAdministrator()
+        {
+            string? exe = ResolveCurrentExePath();
             if (string.IsNullOrWhiteSpace(exe)) return false;
             try
             {
@@ -167,29 +180,35 @@ namespace AegisHorizon.Services
             var pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
             var pfx86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
             var localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+
+            static string[] SafeCandidates(params (string Root, string Rel)[] items) =>
+                items.Where(i => !string.IsNullOrWhiteSpace(i.Root))
+                     .Select(i => Path.Combine(i.Root, i.Rel))
+                     .ToArray();
 
             var definitions = new List<(string Name, string Proc, string PolicyKey, string[] Paths, bool IsFirefox, bool IsTor)>
             {
                 ("Google Chrome", "chrome", @"SOFTWARE\Policies\Google\Chrome",
-                    new[] { Path.Combine(pf, @"Google\Chrome\Application\chrome.exe"), Path.Combine(pfx86, @"Google\Chrome\Application\chrome.exe") }, false, false),
+                    SafeCandidates((pf, @"Google\Chrome\Application\chrome.exe"), (pfx86, @"Google\Chrome\Application\chrome.exe")), false, false),
                 ("Microsoft Edge", "msedge", @"SOFTWARE\Policies\Microsoft\Edge",
-                    new[] { Path.Combine(pfx86, @"Microsoft\Edge\Application\msedge.exe"), Path.Combine(pf, @"Microsoft\Edge\Application\msedge.exe") }, false, false),
+                    SafeCandidates((pfx86, @"Microsoft\Edge\Application\msedge.exe"), (pf, @"Microsoft\Edge\Application\msedge.exe")), false, false),
                 ("Brave Browser", "brave", @"SOFTWARE\Policies\BraveSoftware\Brave",
-                    new[] { Path.Combine(pf, @"BraveSoftware\Brave-Browser\Application\brave.exe"), Path.Combine(localApp, @"BraveSoftware\Brave-Browser\Application\brave.exe") }, false, false),
+                    SafeCandidates((pf, @"BraveSoftware\Brave-Browser\Application\brave.exe"), (localApp, @"BraveSoftware\Brave-Browser\Application\brave.exe")), false, false),
                 ("Vivaldi", "vivaldi", @"SOFTWARE\Policies\Vivaldi",
-                    new[] { Path.Combine(localApp, @"Vivaldi\Application\vivaldi.exe"), Path.Combine(pf, @"Vivaldi\Application\vivaldi.exe") }, false, false),
+                    SafeCandidates((localApp, @"Vivaldi\Application\vivaldi.exe"), (pf, @"Vivaldi\Application\vivaldi.exe")), false, false),
                 ("Opera", "opera", @"SOFTWARE\Policies\Opera Software",
-                    new[] { Path.Combine(localApp, @"Programs\Opera\opera.exe"), Path.Combine(localApp, @"Programs\Opera GX\opera.exe") }, false, false),
+                    SafeCandidates((localApp, @"Programs\Opera\opera.exe"), (localApp, @"Programs\Opera GX\opera.exe")), false, false),
                 ("Mozilla Firefox", "firefox", "",
-                    new[] { Path.Combine(pf, @"Mozilla Firefox\firefox.exe"), Path.Combine(pfx86, @"Mozilla Firefox\firefox.exe") }, true, false),
+                    SafeCandidates((pf, @"Mozilla Firefox\firefox.exe"), (pfx86, @"Mozilla Firefox\firefox.exe")), true, false),
                 ("Tor Browser", "firefox", "",
-                    new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), @"Tor Browser\Browser\firefox.exe"), Path.Combine(localApp, @"Tor Browser\Browser\firefox.exe") }, false, true)
+                    SafeCandidates((desktop, @"Tor Browser\Browser\firefox.exe"), (localApp, @"Tor Browser\Browser\firefox.exe")), false, true)
             };
 
             var results = new List<BrowserStatusItem>();
             foreach (var def in definitions)
             {
-                string? foundExe = def.Paths.FirstOrDefault(File.Exists);
+                string? foundExe = def.Paths.FirstOrDefault(p => !string.IsNullOrWhiteSpace(p) && File.Exists(p));
                 var item = new BrowserStatusItem
                 {
                     Name = def.Name,
@@ -450,6 +469,8 @@ namespace AegisHorizon.Services
             {
                 if (snap.FirefoxPoliciesExisted && snap.FirefoxPreviousJson != null)
                 {
+                    string? parentDir = Path.GetDirectoryName(snap.FirefoxPoliciesPath);
+                    if (!string.IsNullOrEmpty(parentDir)) Directory.CreateDirectory(parentDir);
                     File.WriteAllText(snap.FirefoxPoliciesPath, snap.FirefoxPreviousJson, new UTF8Encoding(false));
                 }
                 else if (File.Exists(snap.FirefoxPoliciesPath))
@@ -472,12 +493,17 @@ namespace AegisHorizon.Services
             sb.AppendLine($"Native WPF RAM : {GetOwnMemoryMb():F1} MB (0 % Browser / 0 % WebView2)");
             sb.AppendLine();
             sb.AppendLine("Laufwerke:");
-            foreach (var d in DriveInfo.GetDrives().Where(x => x.IsReady))
+            foreach (var d in DriveInfo.GetDrives())
             {
-                double freeGb = d.AvailableFreeSpace / (1024.0 * 1024.0 * 1024.0);
-                double totalGb = d.TotalSize / (1024.0 * 1024.0 * 1024.0);
-                double pct = totalGb > 0 ? (freeGb / totalGb) * 100.0 : 0;
-                sb.AppendLine($"  • {d.Name} ({d.DriveFormat}) — {freeGb:F1} GB frei von {totalGb:F1} GB ({pct:F0} % frei)");
+                try
+                {
+                    if (!d.IsReady) continue;
+                    double freeGb = d.AvailableFreeSpace / (1024.0 * 1024.0 * 1024.0);
+                    double totalGb = d.TotalSize / (1024.0 * 1024.0 * 1024.0);
+                    double pct = totalGb > 0 ? (freeGb / totalGb) * 100.0 : 0;
+                    sb.AppendLine($"  • {d.Name} ({d.DriveFormat}) — {freeGb:F1} GB frei von {totalGb:F1} GB ({pct:F0} % frei)");
+                }
+                catch { }
             }
             return sb.ToString();
         }
@@ -494,41 +520,56 @@ namespace AegisHorizon.Services
                 CreateNoWindow = true
             };
 
-            using var proc = Process.Start(psi);
-            if (proc == null) return "Prozess konnte nicht gestartet werden.";
-            string stdout = await proc.StandardOutput.ReadToEndAsync();
-            string stderr = await proc.StandardError.ReadToEndAsync();
-            await proc.WaitForExitAsync();
+            try
+            {
+                using var proc = Process.Start(psi);
+                if (proc == null) return "Prozess konnte nicht gestartet werden.";
+                string stdout = await proc.StandardOutput.ReadToEndAsync();
+                string stderr = await proc.StandardError.ReadToEndAsync();
+                await proc.WaitForExitAsync();
 
-            var result = new StringBuilder();
-            if (!string.IsNullOrWhiteSpace(stdout)) result.AppendLine(stdout.Trim());
-            if (!string.IsNullOrWhiteSpace(stderr)) result.AppendLine(stderr.Trim());
-            result.AppendLine($"[ExitCode: {proc.ExitCode}]");
-            return result.ToString();
+                var result = new StringBuilder();
+                if (!string.IsNullOrWhiteSpace(stdout)) result.AppendLine(stdout.Trim());
+                if (!string.IsNullOrWhiteSpace(stderr)) result.AppendLine(stderr.Trim());
+                result.AppendLine($"[ExitCode: {proc.ExitCode}]");
+                return result.ToString();
+            }
+            catch (Exception ex)
+            {
+                return $"[FEHLER beim Ausführen von '{fileName}': {ex.Message}]";
+            }
         }
 
         public static bool IsAutostartEnabled()
         {
-            using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false);
-            return key?.GetValue("AegisHorizonNative") != null;
+            try
+            {
+                using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false);
+                return key?.GetValue("AegisHorizonNative") != null;
+            }
+            catch { return false; }
         }
 
         public static void SetAutostartMinimized(bool enabled)
         {
-            using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
-            if (key == null) return;
-            if (enabled)
+            try
             {
-                string? exe = Environment.ProcessPath;
-                if (!string.IsNullOrWhiteSpace(exe))
+                using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
+                if (key == null) return;
+                if (enabled)
                 {
-                    key.SetValue("AegisHorizonNative", $"\"{exe}\" --minimized", RegistryValueKind.String);
+                    string? exe = ResolveCurrentExePath();
+                    if (!string.IsNullOrWhiteSpace(exe))
+                    {
+                        key.SetValue("AegisHorizonNative", $"\"{exe}\" --minimized", RegistryValueKind.String);
+                    }
+                }
+                else
+                {
+                    key.DeleteValue("AegisHorizonNative", false);
                 }
             }
-            else
-            {
-                key.DeleteValue("AegisHorizonNative", false);
-            }
+            catch { }
         }
 
         private static int? ReadDword(string hive, string subKey, string valueName)

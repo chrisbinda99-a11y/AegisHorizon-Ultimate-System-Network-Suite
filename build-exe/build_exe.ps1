@@ -34,6 +34,17 @@ if (-not (Test-Path $Iscc)) {
 }
 
 Write-Host "[2/6] Building Frontend Production Bundle & Running Unit Tests..." -ForegroundColor Cyan
+$PreservedNativeExes = @()
+if (Test-Path $DistDir) {
+  $NativeTempBackup = Join-Path ([System.IO.Path]::GetTempPath()) "aegishorizon_native_preserve"
+  if (Test-Path $NativeTempBackup) { Remove-Item -Recurse -Force $NativeTempBackup }
+  New-Item -ItemType Directory -Force -Path $NativeTempBackup | Out-Null
+  foreach ($nat in (Get-ChildItem -Path $DistDir -Filter "AegisHorizon_*_NativeWPF_x64.exe" -ErrorAction SilentlyContinue)) {
+    Copy-Item -Path $nat.FullName -Destination (Join-Path $NativeTempBackup $nat.Name) -Force
+    $PreservedNativeExes += $nat.Name
+  }
+}
+
 Push-Location $Root
 try {
   if (Test-Path (Join-Path $Root "package-lock.json")) {
@@ -48,6 +59,13 @@ try {
   if ($LASTEXITCODE -ne 0) { Write-Error "Frontend-Build fehlgeschlagen (ExitCode $LASTEXITCODE)." }
 } finally {
   Pop-Location
+}
+
+if ($PreservedNativeExes.Count -gt 0) {
+  foreach ($natName in $PreservedNativeExes) {
+    Copy-Item -Path (Join-Path $NativeTempBackup $natName) -Destination (Join-Path $DistDir $natName) -Force
+  }
+  Remove-Item -Recurse -Force $NativeTempBackup -ErrorAction SilentlyContinue
 }
 
 Write-Host "[3/6] Generating Multi-Size Windows App Icon (16..256px)..." -ForegroundColor Cyan
@@ -106,21 +124,37 @@ Write-Host "[4/6] Publishing Self-Contained .NET 8 WebView2 Single-File Portable
 $EmbeddedWebDir = Join-Path $LauncherDir "wwwroot"
 if (Test-Path $EmbeddedWebDir) { Remove-Item -Recurse -Force $EmbeddedWebDir }
 New-Item -ItemType Directory -Force -Path $EmbeddedWebDir | Out-Null
-Copy-Item -Path (Join-Path $DistDir "index.html") -Destination $EmbeddedWebDir -Force
+
+$BuiltIndex = Join-Path $DistDir "index.html"
+if (-not (Test-Path $BuiltIndex)) {
+  Write-Error "Frontend index.html wurde nicht unter '$BuiltIndex' erzeugt."
+}
+Copy-Item -Path $BuiltIndex -Destination $EmbeddedWebDir -Force
 if (Test-Path (Join-Path $DistDir "assets")) {
   Copy-Item -Path (Join-Path $DistDir "assets") -Destination (Join-Path $EmbeddedWebDir "assets") -Recurse -Force
+}
+foreach ($extraDir in @("rules", "docs", "legal")) {
+  $srcExtra = Join-Path $Root $extraDir
+  if (Test-Path $srcExtra) {
+    Copy-Item -Path $srcExtra -Destination (Join-Path $EmbeddedWebDir $extraDir) -Recurse -Force
+  }
 }
 
 dotnet publish (Join-Path $LauncherDir "AegisHorizon.Launcher.csproj") `
   -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true `
   -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:IncludeAllContentForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true `
   -p:DebugType=none `
   -p:Version=$Version `
   -o $PublishDir
 if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish für WebView2Launcher fehlgeschlagen (ExitCode $LASTEXITCODE)." }
 
 Copy-Item -Path (Join-Path $PublishDir "AegisHorizon.exe") -Destination $PortableExe -Force
+if (-not (Test-Path $PortableExe) -or ((Get-Item $PortableExe).Length -lt 1MB)) {
+  Write-Error "Erzeugte Portable EXE fehlt oder ist unerwartet klein: $PortableExe"
+}
 
 if (Test-Path $Iscc) {
   Write-Host "[5/6] Building Inno Setup 6 Windows Installer ($SetupExe)..." -ForegroundColor Cyan
