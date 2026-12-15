@@ -25,8 +25,12 @@ Core "Do No Harm" invariants:
 - **Privacy Drift Guard:** Monitors policy changes after Windows cumulative updates.
 - **Export Apply (.ps1):** Downloads a clean, human-auditable PowerShell script including `Checkpoint-Computer` restore point creation.
 
-### 2.3 PC Doctor (Scientific Maintenance)
+### 2.3 PC Doctor (Scientific Maintenance, Firmware Search & Anti-Brick Fix)
 - Displays **Win32_ReliabilityStabilityMetrics**, battery health, and **S.M.A.R.T./NVMe** drive diagnostics.
+- **Selectable Hardware, "Search Firmware" & "Safely Fix Selection" (Anti-Brick Guard):**
+  - **Selectable Categories:** NVMe/SATA SSDs (`Get-PhysicalDisk` / `Get-StorageFirmwareInformation`), GPUs, Network Adapters (LAN/WLAN), PnP devices reporting `ConfigManagerErrorCode != 0`, and Mainboard / UEFI-BIOS (`Win32_BIOS`, strictly flagged as **High-Risk Firmware**). Critical kernel/security devices (such as TPM 2.0 / ACPI core) remain permanently locked.
+  - **Search Firmware:** Reads local firmware/driver versions and checks verified official sources only (Windows Update / WHQL catalog, storage firmware slots, official OEM support portals — zero third-party scrapers).
+  - **Safely Fix Selection (Anti-Brick Dialog):** Enforces AC power / battery checks (blocks high-risk operations on low battery without AC), surfaces BitLocker recovery-key warnings, creates a pre-change restore point / snapshot, allows safe automated driver/PnP resets, and strictly guards UEFI/BIOS & controller firmware against blind raw flashing.
 - Enforces **TRIM-only** on SSDs and restricts HDD defragmentation to >10% fragmentation.
 - Includes **DISM / SFC**, **WHQL Driver Audit**, **Game & Focus Mode**, and the **NIST SP 800-88 Rev. 2 Sanitization Advisor**.
 

@@ -15,7 +15,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import type { Language, NavSection, NetworkState, SuiteState, ThemeMode, WindowsEdition } from './core/types';
+import type { Language, NavSection, NetworkState, PowerGuardState, SuiteState, ThemeMode, WindowsEdition } from './core/types';
 import { BASELINE_SNAPSHOT, STORAGE_KEY, createInitialSuiteState } from './core/suiteData';
 import { analyzeDomainLocally } from './core/entropyAi';
 import { computeSuiteScores, runScientificAutopilot } from './core/autopilotEngine';
@@ -24,6 +24,12 @@ import {
   rollbackAllToBaseline,
   rollbackSingleTransaction,
 } from './core/recoveryEngine';
+import {
+  executeSafeHardwareFixes,
+  runFirmwareCatalogSearch,
+  selectSafeHardwarePresets,
+  toggleHardwareComponentSelection,
+} from './core/firmwareEngine';
 import { OverviewView } from './components/OverviewView';
 import { PrivacyView } from './components/PrivacyView';
 import { PcDoctorView } from './components/PcDoctorView';
@@ -46,6 +52,11 @@ function loadInitialState(): SuiteState {
         return {
           ...fresh,
           ...parsed,
+          hardwareComponents: Array.isArray(parsed.hardwareComponents)
+            ? parsed.hardwareComponents
+            : fresh.hardwareComponents,
+          powerGuard: parsed.powerGuard ?? fresh.powerGuard,
+          hardwareLog: Array.isArray(parsed.hardwareLog) ? parsed.hardwareLog : fresh.hardwareLog,
           privacyRules: fresh.privacyRules.map((r) => ({ ...r, enabled: enabledIds.has(r.id) })),
           browsers: fresh.browsers.map((b) => ({
             ...b,
@@ -297,6 +308,29 @@ export default function App() {
     }));
   };
 
+  const handleToggleHardwareComponent = (componentId: string) => {
+    setState((prev) => toggleHardwareComponentSelection(prev, componentId));
+  };
+
+  const handlePresetHardwareSelect = (mode: 'safe_only' | 'none') => {
+    setState((prev) => selectSafeHardwarePresets(prev, mode));
+  };
+
+  const handleSearchHardwareFirmware = () => {
+    setState((prev) => runFirmwareCatalogSearch(prev));
+  };
+
+  const handleExecuteHardwareFixes = (antiBrickAcknowledged: boolean) => {
+    setState((prev) => executeSafeHardwareFixes(prev, { antiBrickAcknowledged }));
+  };
+
+  const handleUpdatePowerGuard = (patch: Partial<PowerGuardState>) => {
+    setState((prev) => ({
+      ...prev,
+      powerGuard: { ...prev.powerGuard, ...patch },
+    }));
+  };
+
   const handleRollbackTransaction = (txId: string) => {
     setState((prev) => rollbackSingleTransaction(prev, txId));
   };
@@ -525,6 +559,11 @@ export default function App() {
               onRunWhqlCheck={handleRunWhql}
               onRunTrim={handleRunTrim}
               onToggleGameMode={() => handleToggleNetworkFlag('gameModeActive')}
+              onToggleHardwareComponent={handleToggleHardwareComponent}
+              onPresetHardwareSelect={handlePresetHardwareSelect}
+              onSearchHardwareFirmware={handleSearchHardwareFirmware}
+              onExecuteHardwareFixes={handleExecuteHardwareFixes}
+              onUpdatePowerGuard={handleUpdatePowerGuard}
             />
           )}
 

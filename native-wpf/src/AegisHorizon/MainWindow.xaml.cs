@@ -16,6 +16,7 @@ namespace AegisHorizon
         private readonly DispatcherTimer _ramTimer;
         private List<BrowserStatusItem> _browsers = new();
         private List<PrivacyRuleItem> _privacyRules = new();
+        private List<HardwareComponentItem> _hardwareItems = new();
         private bool _forceExit;
         private bool _trayHintShown;
 
@@ -40,6 +41,7 @@ namespace AegisHorizon
             SwitchTab("Dashboard");
             RefreshAll();
             AnalyzeDnsSample();
+            Loaded += async (_, _) => await RefreshHardwareSafeAsync();
             Log("AegisHorizon Native WPF gestartet (0 % Browser, echtes Windows-Tasksymbol aktiv).");
 
             if (startMinimized)
@@ -153,6 +155,9 @@ namespace AegisHorizon
             _tray.SetStatus(
                 allGood ? TrayShieldState.Protected : TrayShieldState.Warning,
                 allGood ? "AegisHorizon Native – Vollständig geschützt" : "AegisHorizon Native – Härtung verfügbar");
+
+            var power = FirmwareEngine.CheckPowerGuard();
+            TxtPowerGuardBanner.Text = $"Strom-/Schutzstatus: {power.SummaryText} · Kritische Kerngeräte gesperrt";
         }
 
         private void UpdateMemoryMeters()
@@ -316,6 +321,121 @@ namespace AegisHorizon
             finally
             {
                 if (btn != null) btn.IsEnabled = true;
+            }
+        }
+
+        private async System.Threading.Tasks.Task RefreshHardwareSafeAsync()
+        {
+            try
+            {
+                _hardwareItems = await FirmwareEngine.ScanHardwareAsync();
+                HardwareListControl.ItemsSource = null;
+                HardwareListControl.ItemsSource = _hardwareItems;
+            }
+            catch { }
+        }
+
+        private async void BtnScanHardware_Click(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            if (btn != null) btn.IsEnabled = false;
+            try
+            {
+                Log("Scanne lokale Hardware (Win32_BIOS, Get-PhysicalDisk, GPU, Netzwerk, PnP)...");
+                await RefreshHardwareSafeAsync();
+                Log($"Hardware-Scan abgeschlossen: {_hardwareItems.Count} Komponenten erkannt.");
+            }
+            catch (Exception ex)
+            {
+                Log("FEHLER Hardware-Scan: " + ex.Message);
+            }
+            finally
+            {
+                if (btn != null) btn.IsEnabled = true;
+            }
+        }
+
+        private async void BtnSearchFirmware_Click(object sender, RoutedEventArgs e)
+        {
+            if (_hardwareItems.Count == 0)
+            {
+                _hardwareItems = await FirmwareEngine.ScanHardwareAsync();
+            }
+            var selected = _hardwareItems.Where(h => h.IsSelectable && h.IsSelected).ToList();
+            if (selected.Count == 0)
+            {
+                MessageBox.Show("Bitte zuerst mindestens eine sicher anwählbare Komponente markieren.", "Hinweis", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            BtnSearchFirmware.IsEnabled = false;
+            try
+            {
+                string summary = await FirmwareEngine.SearchOfficialFirmwareAsync(selected);
+                HardwareListControl.ItemsSource = null;
+                HardwareListControl.ItemsSource = _hardwareItems;
+                Log(summary);
+            }
+            catch (Exception ex)
+            {
+                Log("FEHLER Firmware-Suche: " + ex.Message);
+            }
+            finally
+            {
+                BtnSearchFirmware.IsEnabled = true;
+            }
+        }
+
+        private async void BtnFixHardware_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = _hardwareItems.Where(h => h.IsSelectable && h.IsSelected).ToList();
+            if (selected.Count == 0)
+            {
+                MessageBox.Show("Bitte zuerst mindestens eine Komponente markieren.", "Hinweis", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var power = FirmwareEngine.CheckPowerGuard();
+            bool hasHighRiskOrStorage = selected.Any(h => h.Category == "BIOS" || h.Category == "SSD");
+            if (hasHighRiskOrStorage && !power.OnAcPower && power.BatteryPercent < 40)
+            {
+                string blockMsg = $"Anti-Brick Stromschutz: Akku unter 40 % ohne Netzteil ({power.BatteryPercent} %). Bitte zuerst Netzteil anschließen!";
+                Log(blockMsg);
+                MessageBox.Show(blockMsg, "Anti-Brick Schutz aktiv", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string names = string.Join("\n• ", selected.Select(s => $"{s.Name} [{s.RiskLevel}]"));
+            string prompt =
+                $"Anti-Brick Sicherheitsbestätigung\n\nAusgewählte Hardware:\n• {names}\n\n" +
+                $"Stromstatus: {power.SummaryText}\n" +
+                "Backup: Vor dem Eingriff wird ein Systemwiederherstellungspunkt erstellt.\n" +
+                "Hinweis: UEFI/BIOS & SSD-Controller werden NIEMALS blind roh geflasht — es wird ausschließlich der geprüfte offizielle OEM-/Windows-Update-Pfad genutzt (bei BitLocker bitte Recovery-Key bereithalten).\n\nJetzt fortfahren?";
+
+            if (MessageBox.Show(prompt, "Anti-Brick Sicherheitsdialog", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            {
+                Log("Hardware-Fix durch Benutzer im Anti-Brick-Dialog abgebrochen.");
+                return;
+            }
+
+            if (!EnsureAdminOrPrompt()) return;
+
+            BtnFixHardware.IsEnabled = false;
+            try
+            {
+                string logOut = await FirmwareEngine.ExecuteSafeFixAsync(selected);
+                Log(logOut);
+                _hardwareItems = await FirmwareEngine.ScanHardwareAsync();
+                HardwareListControl.ItemsSource = null;
+                HardwareListControl.ItemsSource = _hardwareItems;
+            }
+            catch (Exception ex)
+            {
+                Log("FEHLER Hardware-Fix: " + ex.Message);
+                MessageBox.Show(ex.Message, "Fehler", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                BtnFixHardware.IsEnabled = true;
             }
         }
 

@@ -28,8 +28,12 @@ Grundprinzipien („Do No Harm“):
 - **Drift-Schutz:** Erkennt, wenn Windows-Updates Datenschutz-Richtlinien zurücksetzen.
 - **Apply-Skript (.ps1):** Exportiert ein direkt prüfbares PowerShell-Skript mit `Checkpoint-Computer`-Wiederherstellungspunkt.
 
-### 2.3 PC-Doktor (Wissenschaftliche Wartung)
+### 2.3 PC-Doktor (Wissenschaftliche Wartung, Firmware-Suche & Anti-Brick-Fix)
 - **Zuverlässigkeitsindex (`Win32_ReliabilityStabilityMetrics`) & Akku-Gesundheit.**
+- **Hardware-Auswahl, „Firmware suchen“ & „Auswahl sicher fixen“:**
+  - **Auswählbare Kategorien:** NVMe/SATA SSDs (`Get-PhysicalDisk` / `Get-StorageFirmwareInformation`), Grafikkarten (GPU), Netzwerkadapter (LAN/WLAN), erkannte PnP-Geräte mit `ConfigManagerErrorCode != 0` sowie Mainboard / UEFI-BIOS (`Win32_BIOS`, als **Hochrisiko-Firmware** markiert). Kritische Kerngeräte (z. B. TPM 2.0 / ACPI-Systemkern) sind dauerhaft mit Schutzsperre versehen.
+  - **„Firmware suchen“:** Liest lokale Firmware-/Treiberstände aus und prüft ausschließlich offizielle Quellen (Windows Update / WHQL-Katalog, `Get-StorageFirmwareInformation`, verifizierte OEM-Portale — keine Drittanbieter-Scraper).
+  - **„Auswahl sicher fixen“ (Anti-Brick-Schutzschild):** Prüft zwingend Netzteil-Anschluss / Akkustand (Blockade bei niedrigem Akku ohne Netzteil), warnt bei aktivem BitLocker, legt vorab einen Wiederherstellungspunkt / Snapshot an und trennt zwischen automatisierten Treiber-/PnP-Resets und geführtem UEFI/Controller-Schutz (niemals blindes Roh-Flashen!).
 - **S.M.A.R.T./NVMe-Tabelle:** Bietet für SSDs ausschließlich **TRIM ausführen** an. Magnet-HDDs werden erst ab > 10 % Fragmentierung zur Defragmentierung markiert.
 - **DISM / SFC & WHQL-Audit:** Prüft Systemdateien und Treibersignaturen über offizielle Microsoft-Schnittstellen.
 - **NIST SP 800-88 Rev. 2 Datenlösch-Assistent:** Erläutert für SSDs den Verzicht auf schädliches Überschreiben zugunsten von BitLocker Cryptographic Erase / NVMe Sanitize und für HDDs 1-Pass-Clear + Verifizierung.

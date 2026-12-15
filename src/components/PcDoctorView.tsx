@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Cpu, Eraser, Gamepad2, HardDrive, Wrench } from 'lucide-react';
-import type { Language, SuiteState } from '../core/types';
+import type { Language, PowerGuardState, SuiteState } from '../core/types';
+import { HardwareFirmwarePanel } from './HardwareFirmwarePanel';
 
 interface PcDoctorViewProps {
   lang: Language;
@@ -9,6 +10,11 @@ interface PcDoctorViewProps {
   onRunWhqlCheck: () => void;
   onRunTrim: (driveId: string) => void;
   onToggleGameMode: () => void;
+  onToggleHardwareComponent: (id: string) => void;
+  onPresetHardwareSelect: (mode: 'safe_only' | 'none') => void;
+  onSearchHardwareFirmware: () => void;
+  onExecuteHardwareFixes: (antiBrickAcknowledged: boolean) => void;
+  onUpdatePowerGuard: (patch: Partial<PowerGuardState>) => void;
 }
 
 export function PcDoctorView({
@@ -18,6 +24,11 @@ export function PcDoctorView({
   onRunWhqlCheck,
   onRunTrim,
   onToggleGameMode,
+  onToggleHardwareComponent,
+  onPresetHardwareSelect,
+  onSearchHardwareFirmware,
+  onExecuteHardwareFixes,
+  onUpdatePowerGuard,
 }: PcDoctorViewProps) {
   const isDe = lang === 'de';
   const [shredderMedia, setShredderMedia] = useState<'ssd' | 'hdd'>('ssd');
@@ -177,6 +188,17 @@ export function PcDoctorView({
           </table>
         </div>
       </section>
+
+      {/* Selectable Hardware, Firmware Search & Anti-Brick Fix */}
+      <HardwareFirmwarePanel
+        lang={lang}
+        state={state}
+        onToggleComponent={onToggleHardwareComponent}
+        onPresetSelect={onPresetHardwareSelect}
+        onSearchFirmware={onSearchHardwareFirmware}
+        onExecuteSafeFixes={onExecuteHardwareFixes}
+        onUpdatePowerGuard={onUpdatePowerGuard}
+      />
 
       {/* DISM / SFC / WHQL & NIST SP 800-88 Rev. 2 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

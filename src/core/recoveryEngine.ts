@@ -11,6 +11,9 @@ export function captureSnapshot(state: SuiteState): PersistedSuiteSnapshot {
     whitelistDomains: state.whitelist.map((w) => w.domain),
     dismStatus: state.dismStatus,
     whqlStatus: state.whqlStatus,
+    repairedHardwareIds: state.hardwareComponents
+      .filter((hw) => hw.searchStatus === 'repaired')
+      .map((hw) => hw.id),
   };
 }
 
@@ -20,6 +23,7 @@ export function applySnapshotToState(
 ): SuiteState {
   const enabledSet = new Set(snapshot.enabledPrivacyIds);
   const hardenedSet = new Set(snapshot.hardenedBrowserIds);
+  const repairedHwSet = new Set(snapshot.repairedHardwareIds ?? []);
 
   return {
     ...state,
@@ -36,6 +40,15 @@ export function applySnapshotToState(
     network: { ...snapshot.network },
     dismStatus: snapshot.dismStatus,
     whqlStatus: snapshot.whqlStatus,
+    hardwareComponents: state.hardwareComponents.map((hw) => {
+      if (!hw.selectable) return hw;
+      if (repairedHwSet.has(hw.id)) {
+        return { ...hw, searchStatus: 'repaired', configManagerErrorCode: 0 };
+      }
+      return hw.id === 'hw-pnp-err'
+        ? { ...hw, searchStatus: 'unchecked', configManagerErrorCode: 43 }
+        : { ...hw, searchStatus: 'unchecked' };
+    }),
   };
 }
 

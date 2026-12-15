@@ -129,6 +129,67 @@ export interface RecoveryTransaction {
   reverted: boolean;
 }
 
+export type HardwareCategory =
+  | 'storage_ssd'
+  | 'gpu'
+  | 'network'
+  | 'uefi_bios'
+  | 'pnp_device'
+  | 'system_critical';
+
+export type FirmwareRiskLevel = 'low' | 'medium' | 'high';
+
+export type FirmwareSearchStatus =
+  | 'unchecked'
+  | 'up_to_date'
+  | 'driver_update_whql'
+  | 'pnp_fault_fixable'
+  | 'oem_firmware_advisory'
+  | 'repaired';
+
+export interface HardwareComponent {
+  id: string;
+  name: string;
+  vendor: string;
+  category: HardwareCategory;
+  deviceClassLabelDe: string;
+  deviceClassLabelEn: string;
+  currentVersion: string;
+  latestCatalogVersion?: string;
+  driverDate: string;
+  pnpDeviceId: string;
+  configManagerErrorCode: number;
+  riskLevel: FirmwareRiskLevel;
+  selectable: boolean;
+  selected: boolean;
+  lockedReasonDe?: string;
+  lockedReasonEn?: string;
+  officialSource: string;
+  officialSupportUrl: string;
+  searchStatus: FirmwareSearchStatus;
+  findingDe: string;
+  findingEn: string;
+  recommendedStepDe: string;
+  recommendedStepEn: string;
+  lastCheckedAt?: string;
+}
+
+export interface PowerGuardState {
+  isLaptop: boolean;
+  onAcPower: boolean;
+  batteryPercent: number;
+  bitlockerActive: boolean;
+  criticalDiskWriteActive: boolean;
+}
+
+export interface HardwareLogEntry {
+  id: string;
+  timestamp: string;
+  level: 'info' | 'warning' | 'success' | 'blocked';
+  messageDe: string;
+  messageEn: string;
+}
+
 export interface PersistedSuiteSnapshot {
   edition: WindowsEdition;
   enabledPrivacyIds: string[];
@@ -137,6 +198,7 @@ export interface PersistedSuiteSnapshot {
   whitelistDomains: string[];
   dismStatus: 'idle' | 'verified';
   whqlStatus: 'idle' | 'verified';
+  repairedHardwareIds?: string[];
 }
 
 export interface SuiteState {
@@ -147,6 +209,9 @@ export interface SuiteState {
   whitelist: WhitelistEntry[];
   dnsLog: DnsAnalysisResult[];
   drives: StorageDrive[];
+  hardwareComponents: HardwareComponent[];
+  powerGuard: PowerGuardState;
+  hardwareLog: HardwareLogEntry[];
   reliabilityEvents: ReliabilityEvent[];
   reliabilityIndex: number;
   batteryHealthPercent: number;

@@ -54,6 +54,8 @@ flowchart TB
 
 ### 3. Wissenschaftlicher PC-Doktor (`rules/pc_doctor.json`)
 - Überwacht **Windows-Zuverlässigkeitsindex** (`Win32_ReliabilityStabilityMetrics`), WHEA/BSOD-Ereignisse, **S.M.A.R.T./NVMe-Verschleiß** und Akku-Zustand.
+- **Auswählbare Hardware- & Firmware-Suche mit Anti-Brick-Schutzschild:** Prüft gezielt per Checkbox wählbare Komponenten (**NVMe/SATA SSDs**, **Grafikkarten (GPU)**, **Netzwerkadapter (LAN/WLAN)**, **PnP-Geräte mit `ConfigManagerErrorCode != 0`** sowie **Mainboard / UEFI-BIOS** als streng markierte Hochrisiko-Kategorie; kritische Kerngeräte wie TPM bleiben gesperrt) über offizielle Quellen (**Microsoft Update / WHQL**, `Get-StorageFirmwareInformation`, verifizierte OEM-Supportseiten).
+- **Anti-Brick-Ablauf („Auswahl sicher fixen“):** Erzwingt vor jedem Eingriff eine **Netzteil-/Akku-Prüfung**, BitLocker-Wiederherstellungsschlüssel-Warnung und ein **Rollback-Backup** (`Checkpoint-Computer` / Snapshot). Sichere Treiber-/PnP-Fixes werden direkt protokolliert ausgeführt; UEFI/BIOS- und Controller-Firmware werden **niemals blind roh geflasht**, sondern sicher über den offiziellen Windows-Update-UEFI- oder Hersteller-Pfad geführt.
 - **Kein SSD-Defrag & kein Registry-Cleaner:** Führt auf SSDs ausschließlich `TRIM` (`Optimize-Volume -ReTrim`) aus; HDD-Defragmentierung erst ab > 10 % Fragmentierung.
 - **DISM / SFC & WHQL-Treiberprüfung** über offizielle Windows-APIs.
 - **Reversibler Game- & Fokus-Modus** + **NIST SP 800-88 Rev. 2 Datenlösch-Assistent** (HDD 1-Pass+Verify vs. SSD Cryptographic Erase / BitLocker-Hinweis).

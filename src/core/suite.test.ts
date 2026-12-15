@@ -20,6 +20,14 @@ import {
   generateWindowsApplyScript,
   generateWindowsRollbackScript,
 } from './scriptExporter';
+import {
+  evaluateAntiBrickGuard,
+  executeSafeHardwareFixes,
+  generateHardwareFirmwareScript,
+  isOfficialVendorSupportUrl,
+  runFirmwareCatalogSearch,
+  toggleHardwareComponentSelection,
+} from './firmwareEngine';
 import { BASELINE_SNAPSHOT, createInitialSuiteState } from './suiteData';
 
 test('Shannon entropy calculation matches mathematical definition', () => {
@@ -91,4 +99,45 @@ test('Windows PowerShell apply and rollback script exports are clean, reversible
   assert.ok(!applyPs.includes('HKLM:\\SOFTWARE\\Policies\\Tor'));
   assert.ok(rollbackPs.includes('ResetServerAddresses'));
   assert.ok(rollbackPs.includes('ipconfig /flushdns'));
+});
+
+test('Firmware search and Anti-Brick safe hardware fix enforce safety locks and power guard', () => {
+  let state = createInitialSuiteState();
+
+  // Critical system device (TPM) must never be selectable
+  state = toggleHardwareComponentSelection(state, 'hw-sys-tpm');
+  assert.equal(state.hardwareComponents.find((h) => h.id === 'hw-sys-tpm')?.selected, false);
+
+  // Select UEFI-BIOS (high risk) + run official catalog search
+  state = toggleHardwareComponentSelection(state, 'hw-bios-0');
+  state = runFirmwareCatalogSearch(state);
+  const pnpAfterSearch = state.hardwareComponents.find((h) => h.id === 'hw-pnp-err');
+  const biosAfterSearch = state.hardwareComponents.find((h) => h.id === 'hw-bios-0');
+  assert.equal(pnpAfterSearch?.searchStatus, 'pnp_fault_fixable');
+  assert.equal(biosAfterSearch?.searchStatus, 'oem_firmware_advisory');
+
+  // On battery without AC power, Anti-Brick guard MUST block high-risk firmware fix
+  const onBatteryState: typeof state = {
+    ...state,
+    powerGuard: { ...state.powerGuard, onAcPower: false, batteryPercent: 28 },
+  };
+  const evalBattery = evaluateAntiBrickGuard(onBatteryState);
+  assert.equal(evalBattery.blockedByPower, true);
+  const blockedResult = executeSafeHardwareFixes(onBatteryState, { antiBrickAcknowledged: true });
+  assert.equal(blockedResult.hardwareLog[0].level, 'blocked');
+  assert.equal(blockedResult.transactions.length, 0);
+
+  // With AC power and Anti-Brick acknowledgment, PnP error 43 is resolved & BIOS stays non-auto-flashed
+  const fixed = executeSafeHardwareFixes(state, { antiBrickAcknowledged: true });
+  assert.equal(fixed.hardwareComponents.find((h) => h.id === 'hw-pnp-err')?.configManagerErrorCode, 0);
+  assert.equal(fixed.hardwareComponents.find((h) => h.id === 'hw-pnp-err')?.searchStatus, 'repaired');
+  assert.equal(fixed.transactions.length, 1);
+
+  // Official vendor support URLs pass allowlist while arbitrary URLs are rejected
+  assert.equal(isOfficialVendorSupportUrl('https://www.asus.com/support/'), true);
+  assert.equal(isOfficialVendorSupportUrl('http://shady-driver-mirror.example/bios.exe'), false);
+
+  const psAudit = generateHardwareFirmwareScript(fixed);
+  assert.ok(psAudit.includes('Get-StorageFirmwareInformation'));
+  assert.ok(psAudit.includes('Checkpoint-Computer'));
 });

@@ -266,11 +266,53 @@
                                 <TextBlock x:Name="TxtDoctorSummary" FontFamily="Consolas" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap"/>
                             </Border>
 
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
                                 <Button Content="DISM Integritäts-Check" Style="{StaticResource PrimaryButtonStyle}" Click="BtnRunDism_Click" Margin="0,0,10,0"/>
                                 <Button Content="SSD TRIM (C:) ausführen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRunTrim_Click" Margin="0,0,10,0"/>
                                 <Button Content="Hardware-Status aktualisieren" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefreshAll_Click"/>
                             </StackPanel>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="Hardware-Auswahl, Firmware-Suche &amp; Anti-Brick-Fix" FontSize="15" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                            <TextBlock x:Name="TxtPowerGuardBanner" Text="Prüfe Strom- &amp; Akkustatus..." FontSize="11.5" Foreground="#38BDF8" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="Hardware scannen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnScanHardware_Click" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <ItemsControl x:Name="HardwareListControl" Margin="0,4,0,12">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#020617" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" IsEnabled="{Binding IsSelectable}" VerticalAlignment="Top" Margin="0,3,10,0"/>
+                                                        <StackPanel Grid.Column="1">
+                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12.5" Foreground="#F8FAFC"/>
+                                                            <TextBlock Text="{Binding VersionAndRiskDisplay}" FontFamily="Consolas" FontSize="10.5" Foreground="#38BDF8" Margin="0,2,0,0"/>
+                                                            <TextBlock Text="{Binding Finding}" FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="BtnSearchFirmware" Content="Firmware suchen (WHQL / OEM)" Style="{StaticResource SecondaryButtonStyle}" Click="BtnSearchFirmware_Click" Margin="0,0,10,0"/>
+                                        <Button x:Name="BtnFixHardware" Content="Auswahl sicher fixen (Anti-Brick)" Style="{StaticResource PrimaryButtonStyle}" Click="BtnFixHardware_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
                     </ScrollViewer>
 
