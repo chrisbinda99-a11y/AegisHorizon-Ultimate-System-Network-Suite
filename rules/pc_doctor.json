@@ -1,0 +1,20 @@
+{
+  "$schema": "https://aegishorizon.local/schemas/pc_doctor.v1.json",
+  "version": "1.0.0",
+  "standard": "Microsoft Learn · NIST SP 800-88 Rev. 2 · IEEE 2883-2022",
+  "policy": {
+    "allowRegistryCleaner": false,
+    "allowSsdDefragmentation": false,
+    "ssdMaintenanceMode": "TRIM_ONLY",
+    "hddDefragMinFragmentationPercent": 10,
+    "hddShredderStandard": "NIST_SP_800_88_REV2_CLEAR_1PASS_VERIFY",
+    "ssdShredderStandard": "CRYPTOGRAPHIC_ERASE_OR_NVME_SANITIZE_ADVISORY",
+    "protectWindowsUpdateAndDefender": true
+  },
+  "checks": [
+    { "id": "DOC-REL", "source": "Win32_ReliabilityStabilityMetrics", "labelDe": "Windows-Zuverlässigkeitsindex", "labelEn": "Windows Reliability Index" },
+    { "id": "DOC-SMART", "source": "MSStorageDriver_FailurePredictStatus / NVMe Health", "labelDe": "S.M.A.R.T. & NVMe-Verschleiß", "labelEn": "S.M.A.R.T. & NVMe Wear" },
+    { "id": "DOC-DISM", "source": "DISM /Online /Cleanup-Image /RestoreHealth & sfc /scannow", "labelDe": "Systemdatei-Integrität (DISM/SFC)", "labelEn": "System File Integrity (DISM/SFC)" },
+    { "id": "DOC-WHQL", "source": "Windows Update Agent API", "labelDe": "WHQL-Signierte Treiberprüfung", "labelEn": "WHQL Signed Driver Verification" }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://aegishorizon.local/schemas/browser_policies.v1.json",
+  "version": "1.0.0",
+  "standard": "Official Vendor Enterprise Policies · Zero-RAM Browser-Shield & Anti-Infostealer (Zero MITM)",
+  "browsers": [
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "engine": "Chromium",
+      "policyTarget": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome",
+      "torProtected": false,
+      "policies": [
+        { "key": "RemoteDebuggingAllowed", "value": 0, "purposeDe": "Anti-Infostealer: Remote-Debugging sperren", "purposeEn": "Anti-Infostealer: Block remote debugging" },
+        { "key": "ApplicationBoundEncryptionEnabled", "value": 1, "purposeDe": "App-Bound Cookie-/Secret-Verschlüsselung", "purposeEn": "App-Bound cookie/secret encryption" },
+        { "key": "SitePerProcess", "value": 1, "purposeDe": "Strikte Site-Isolation & Sandbox", "purposeEn": "Strict Site Isolation & Sandbox" },
+        { "key": "RendererCodeIntegrityEnabled", "value": 1, "purposeDe": "Renderer Code Integrity Guard", "purposeEn": "Renderer Code Integrity Guard" },
+        { "key": "HighEfficiencyModeEnabled", "value": 1, "purposeDe": "Zero-RAM Memory Saver aktivieren", "purposeEn": "Enable Zero-RAM Memory Saver" },
+        { "key": "WebRtcIPHandling", "value": "disable_non_proxied_udp", "purposeDe": "WebRTC-IP-Leak-Schutz", "purposeEn": "WebRTC IP leak protection" },
+        { "key": "DnsOverHttpsMode", "value": "off", "purposeDe": "Delegation an lokalen Event Horizon DNS-Koordinator", "purposeEn": "Delegate to local Event Horizon DNS coordinator" }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "engine": "Chromium",
+      "policyTarget": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+      "torProtected": false,
+      "policies": [
+        { "key": "RemoteDebuggingAllowed", "value": 0, "purposeDe": "Anti-Infostealer: Remote-Debugging sperren", "purposeEn": "Anti-Infostealer: Block remote debugging" },
+        { "key": "ApplicationBoundEncryptionEnabled", "value": 1, "purposeDe": "App-Bound Encryption aktivieren", "purposeEn": "Enable App-Bound Encryption" },
+        { "key": "EnhanceSecurityMode", "value": 1, "purposeDe": "Enhanced Security Mode (JIT-Härtung)", "purposeEn": "Enhanced Security Mode (JIT hardening)" },
+        { "key": "SleepingTabsEnabled", "value": 1, "purposeDe": "Zero-RAM Sleeping Tabs (15 Min.)", "purposeEn": "Zero-RAM Sleeping Tabs (15 min)" },
+        { "key": "WebRtcLocalhostIpHandling", "value": "default_public_interface_only", "purposeDe": "WebRTC-IP-Leak-Schutz", "purposeEn": "WebRTC IP leak protection" },
+        { "key": "DnsOverHttpsMode", "value": "off", "purposeDe": "Delegation an Event Horizon DNS", "purposeEn": "Delegate to Event Horizon DNS" }
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave Browser",
+      "engine": "Chromium",
+      "policyTarget": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+      "torProtected": false,
+      "policies": [
+        { "key": "RemoteDebuggingAllowed", "value": 0, "purposeDe": "Anti-Infostealer: Remote-Debugging sperren", "purposeEn": "Anti-Infostealer: Block remote debugging" },
+        { "key": "ApplicationBoundEncryptionEnabled", "value": 1, "purposeDe": "App-Bound Encryption aktivieren", "purposeEn": "Enable App-Bound Encryption" },
+        { "key": "DefaultJavaScriptJitSetting", "value": 2, "purposeDe": "JIT-Angriffsfläche reduzieren", "purposeEn": "Reduce JavaScript JIT attack surface" },
+        { "key": "WebRtcIPHandling", "value": "disable_non_proxied_udp", "purposeDe": "WebRTC-IP-Leak-Schutz", "purposeEn": "WebRTC IP leak protection" },
+        { "key": "DnsOverHttpsMode", "value": "off", "purposeDe": "Kein Umgehen des lokalen Blackholes", "purposeEn": "Prevent bypassing local Blackhole" }
+      ]
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "engine": "Chromium",
+      "policyTarget": "HKLM\\SOFTWARE\\Policies\\Vivaldi",
+      "torProtected": false,
+      "policies": [
+        { "key": "RemoteDebuggingAllowed", "value": 0, "purposeDe": "Remote-Debugging sperren", "purposeEn": "Block remote debugging" },
+        { "key": "SitePerProcess", "value": 1, "purposeDe": "Site-Isolation", "purposeEn": "Site Isolation" },
+        { "key": "WebRtcIPHandling", "value": "disable_non_proxied_udp", "purposeDe": "WebRTC-IP-Leak-Schutz", "purposeEn": "WebRTC IP leak protection" },
+        { "key": "HttpsOnlyMode", "value": "force_enabled", "purposeDe": "HTTPS-First", "purposeEn": "HTTPS-First" }
+      ]
+    },
+    {
+      "id": "opera",
+      "name": "Opera",
+      "engine": "Chromium",
+      "policyTarget": "HKLM\\SOFTWARE\\Policies\\Opera Software",
+      "torProtected": false,
+      "policies": [
+        { "key": "RemoteDebuggingAllowed", "value": 0, "purposeDe": "Remote-Debugging sperren", "purposeEn": "Block remote debugging" },
+        { "key": "MetricsReportingEnabled", "value": false, "purposeDe": "Nutzungsstatistiken aus", "purposeEn": "Disable usage statistics" },
+        { "key": "WebRtcIPHandling", "value": "disable_non_proxied_udp", "purposeDe": "WebRTC-IP-Leak-Schutz", "purposeEn": "WebRTC IP leak protection" }
+      ]
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "engine": "Gecko",
+      "policyTarget": "%ProgramFiles%\\Mozilla Firefox\\distribution\\policies.json",
+      "torProtected": false,
+      "policies": [
+        { "key": "DisableTelemetry", "value": true, "purposeDe": "Firefox-Telemetrie aus", "purposeEn": "Disable Firefox telemetry" },
+        { "key": "DisableFirefoxStudies", "value": true, "purposeDe": "Normandy-Studien deaktivieren", "purposeEn": "Disable Normandy studies" },
+        { "key": "HTTPSOnlyMode", "value": "force_enabled", "purposeDe": "HTTPS-Only erzwingen", "purposeEn": "Force HTTPS-Only mode" },
+        { "key": "browser.tabs.unloadOnLowMemory", "value": true, "purposeDe": "Zero-RAM Tab-Entladung", "purposeEn": "Zero-RAM tab unloading" },
+        { "key": "DNSOverHTTPS.Enabled", "value": false, "purposeDe": "Delegation an Event Horizon DNS", "purposeEn": "Delegate to Event Horizon DNS" }
+      ]
+    },
+    {
+      "id": "tor",
+      "name": "Tor Browser",
+      "engine": "Gecko (Hardened Tor)",
+      "policyTarget": "UNTOUCHED — Fingerprint Integrity Protected",
+      "torProtected": true,
+      "policies": []
+    }
+  ]
+}

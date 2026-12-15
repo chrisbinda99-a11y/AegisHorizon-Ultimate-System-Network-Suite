@@ -1,0 +1,17 @@
+{
+  "$schema": "https://aegishorizon.local/schemas/zero_breakage_whitelist.v1.json",
+  "version": "1.0.0",
+  "description": "Protected local LAN, router, OS update, certificate OCSP, NTP, and authentication domains excluded from Event Horizon DNS blackholing to prevent breakage.",
+  "domains": [
+    { "domain": "fritz.box", "category": "local_lan", "reasonDe": "Lokaler Router (AVM FRITZ!Box)", "reasonEn": "Local router (AVM FRITZ!Box)" },
+    { "domain": "local", "category": "local_lan", "reasonDe": "mDNS / Lokale Geräte & Drucker", "reasonEn": "mDNS / Local devices & printers" },
+    { "domain": "lan", "category": "local_lan", "reasonDe": "Heimnetzwerk-Auflösung", "reasonEn": "Home network resolution" },
+    { "domain": "time.windows.com", "category": "ntp", "reasonDe": "Zertifikats- & Systemzeitsynchronisation (NTP)", "reasonEn": "Certificate & system time sync (NTP)" },
+    { "domain": "ocsp.digicert.com", "category": "ocsp", "reasonDe": "TLS-Zertifikatsprüfung (OCSP)", "reasonEn": "TLS certificate revocation check (OCSP)" },
+    { "domain": "windowsupdate.microsoft.com", "category": "os_security", "reasonDe": "Windows-Sicherheitsupdates", "reasonEn": "Windows security updates" },
+    { "domain": "wdcp.microsoft.com", "category": "os_security", "reasonDe": "Windows Defender Signatur-Updates", "reasonEn": "Windows Defender signature updates" },
+    { "domain": "login.microsoftonline.com", "category": "auth", "reasonDe": "OAuth / Single Sign-On Authentifizierung", "reasonEn": "OAuth / Single Sign-On authentication" },
+    { "domain": "github.com", "category": "dev", "reasonDe": "Code-Hosting & Release-Prüfung", "reasonEn": "Code hosting & release verification" }
+  ],
+  "localCidrs": ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fe80::/10"]
+}

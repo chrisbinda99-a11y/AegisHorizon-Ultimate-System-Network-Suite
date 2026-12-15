@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AegisHorizon</AssemblyName>
+    <RootNamespace>AegisHorizon.Launcher</RootNamespace>
+    <ApplicationManifest>..\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\aegishorizon.ico</ApplicationIcon>
+    <Product>AegisHorizon — Ultimate System &amp; Network Suite</Product>
+    <Company>Tiktakticus</Company>
+    <Authors>Tiktakticus (chrisbinda99-a11y)</Authors>
+    <FileDescription>AegisHorizon: Zero-telemetry Windows privacy, PC Doctor, browser policy &amp; local AI DNS blackhole command suite</FileDescription>
+    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon Open Science Project (MIT)</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+# Dependencies & JS build outputs
+node_modules/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & local secrets (keep .env.example)
+.env*
+!.env.example
+
+# .NET / WPF / WebView2 build artifacts & IDE files
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+build-exe/WebView2Launcher/wwwroot/
+build-exe/*.ico
+native-wpf/src/AegisHorizon/Assets/*.ico
+
+# Sensitive VPN / Crypto / Local DB / Logs
+*.ovpn
+wg*.conf
+*.pfx
+*.p12
+*.key
+*.log
+*.sqlite
+*.db
+
+# Local tooling, browser test traces & OS files
+.playwright-cli/
+.aistudio/
+.DS_Store
+Thumbs.db

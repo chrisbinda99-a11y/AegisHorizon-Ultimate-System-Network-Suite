@@ -1,0 +1,330 @@
+<Window x:Class="AegisHorizon.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AegisHorizon — Ultimate System &amp; Network Suite (Native WPF)"
+        Height="760" Width="1180" MinHeight="620" MinWidth="940"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        Background="#020617"
+        Foreground="#F8FAFC"
+        FontFamily="Segoe UI Variable, Segoe UI">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="42" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="#1E293B" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- EIGENE NATIVE TITELLEISTE -->
+            <Grid Grid.Row="0" Background="#0F172A">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <TextBlock Text="AegisHorizon" FontWeight="Bold" FontSize="14" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+                    <TextBlock Text="Native WPF · Zero-RAM Browser-Shield" FontSize="11.5" Foreground="#38BDF8" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    <Border Background="#1E293B" CornerRadius="6" Padding="8,2" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtAdminStatus" Text="Standard-Benutzer" FontSize="11" Foreground="#94A3B8"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="—" ToolTip="Minimieren" Style="{StaticResource TitleBarButtonStyle}" Click="BtnMinimize_Click"/>
+                    <Button Content="▢" ToolTip="Maximieren / Wiederherstellen" Style="{StaticResource TitleBarButtonStyle}" Click="BtnMaximize_Click"/>
+                    <Button Content="✕" ToolTip="Ins Tasksymbol minimieren" Style="{StaticResource TitleBarButtonStyle}" Click="BtnCloseToTray_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- HAUPTBEREICH -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="248"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- SIDEBAR -->
+                <Border Grid.Column="0" Background="#0F172A" BorderBrush="#1E293B" BorderThickness="0,1,1,0" Padding="12">
+                    <DockPanel LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Top">
+                            <Button x:Name="NavDashboard" Content="Command Center" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Dashboard"/>
+                            <Button x:Name="NavBrowser" Content="Browser-Shield (Zero-RAM)" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Browser"/>
+                            <Button x:Name="NavPrivacy" Content="Datenschutz (BSI / CIS)" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Privacy"/>
+                            <Button x:Name="NavDns" Content="Event Horizon AI DNS" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Dns"/>
+                            <Button x:Name="NavDoctor" Content="PC-Doktor (DISM / TRIM)" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Doctor"/>
+                            <Button x:Name="NavRollback" Content="Rollback-Center" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Rollback"/>
+                            <Button x:Name="NavHelp" Content="Handbuch &amp; Recht" Style="{StaticResource NavButtonStyle}" Click="Nav_Click" Tag="Help"/>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Bottom" Margin="4,0,4,4">
+                            <Border Style="{StaticResource CardStyle}" Padding="12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Zero-RAM-Garantie" FontSize="10.5" FontWeight="Bold" Foreground="#38BDF8"/>
+                                    <TextBlock x:Name="TxtOwnRamSidebar" Text="AegisHorizon: -- MB" FontSize="12" FontWeight="SemiBold" Foreground="#10B981" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="TxtBrowserRamSidebar" Text="Browser: -- MB" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+                                    <TextBlock Text="100 % natives WPF · 0 % Browser" FontSize="10.5" Foreground="#64748B" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <CheckBox x:Name="ChkAutostart" Content="Minimiert im Tasksymbol starten" Foreground="#CBD5E1" FontSize="11.5" Margin="4,0,0,10" Checked="ChkAutostart_Changed" Unchecked="ChkAutostart_Changed"/>
+
+                            <Button Content="Komplett beenden" Style="{StaticResource SecondaryButtonStyle}" Click="BtnForceExit_Click"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- INHALTSBEREICH -->
+                <Grid Grid.Column="1" Background="#020617">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="130"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- DASHBOARD -->
+                    <ScrollViewer x:Name="ViewDashboard" Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Kommandozentrale" FontSize="24" FontWeight="Bold" Foreground="#F8FAFC"/>
+                            <TextBlock x:Name="TxtOsSubtitle" Text="Erkenne Windows-System..." FontSize="13" Foreground="#94A3B8" Margin="0,4,0,20"/>
+
+                            <UniformGrid Columns="3" Margin="0,0,0,18">
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Geschützte Browser" FontSize="11" FontWeight="Bold" Foreground="#38BDF8"/>
+                                        <TextBlock x:Name="TxtDashBrowserCount" Text="0 / 0" FontSize="28" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,8,0,4"/>
+                                        <TextBlock Text="Enterprise-Policies + Anti-Infostealer" FontSize="11.5" Foreground="#94A3B8"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="5,0,5,0">
+                                    <StackPanel>
+                                        <TextBlock Text="BSI / CIS Datenschutz" FontSize="11" FontWeight="Bold" Foreground="#10B981"/>
+                                        <TextBlock x:Name="TxtDashPrivacyCount" Text="0 / 10" FontSize="28" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,8,0,4"/>
+                                        <TextBlock Text="Editionsbewusst &amp; 100 % reversibel" FontSize="11.5" Foreground="#94A3B8"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="10,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Eigener RAM-Verbrauch" FontSize="11" FontWeight="Bold" Foreground="#38BDF8"/>
+                                        <TextBlock x:Name="TxtDashOwnRam" Text="-- MB" FontSize="28" FontWeight="Bold" Foreground="#10B981" Margin="0,8,0,4"/>
+                                        <TextBlock Text="Reines WPF (kein WebView2 / kein Chrome)" FontSize="11.5" Foreground="#94A3B8"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="1-Klick Wissenschaftlicher Auto-Pilot" FontSize="16" FontWeight="Bold" Foreground="#F8FAFC"/>
+                                    <TextBlock Text="Erstellt automatisch ein JSON-Backup vor jedem Eingriff, sichert alle erkannten Browser ohne Extra-RAM ab (inkl. Remote-Debug-Sperre &amp; App-Bound Encryption) und setzt geprüfte BSI/CIS-Policies. Windows Update, Defender &amp; Tor Browser bleiben unangetastet."
+                                               TextWrapping="Wrap" FontSize="12.5" Foreground="#CBD5E1" Margin="0,6,0,14"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Alle Browser + Datenschutz absichern" Style="{StaticResource PrimaryButtonStyle}" Click="BtnRunFullAutoPilot_Click" Margin="0,0,10,0"/>
+                                        <Button Content="Status neu prüfen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefreshAll_Click" Margin="0,0,10,0"/>
+                                        <Button Content="Als Administrator starten" x:Name="BtnElevate" Style="{StaticResource SecondaryButtonStyle}" Click="BtnElevate_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- BROWSER-SHIELD -->
+                    <ScrollViewer x:Name="ViewBrowser" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Event Horizon Browser-Shield (Zero-RAM)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Härtet installierte Browser direkt über native Sandbox-, Anti-Infostealer- (RemoteDebuggingAllowed=0, App-Bound Encryption) und RAM-Spar-Policies — ohne RAM-fressende VM. Tor Browser bleibt strikt unverändert."
+                                       TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Button Content="Alle Browser jetzt härten (mit Backup)" Style="{StaticResource PrimaryButtonStyle}" Click="BtnApplyBrowserShield_Click" Margin="0,0,10,0"/>
+                                <Button Content="Browser-Status &amp; RAM aktualisieren" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefreshAll_Click"/>
+                            </StackPanel>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <ItemsControl x:Name="BrowserListControl">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#020617" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="210"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="170"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="13.5" Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding PolicyKeyPath}" FontSize="10.5" Foreground="#64748B" TextTrimming="CharacterEllipsis"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="{Binding StatusSummary}" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#94A3B8"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsHardened}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding IsTorProtected}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#F59E0B"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <TextBlock Grid.Column="2" Text="{Binding RamDisplay}" VerticalAlignment="Center" HorizontalAlignment="Right" FontFamily="Consolas" FontSize="12" Foreground="#38BDF8"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- DATENSCHUTZ -->
+                    <ScrollViewer x:Name="ViewPrivacy" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="System-Datenschutz (BSI SiSyPHuS &amp; CIS Level 1)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="10 geprüfte, nebeneffektfreie Policies inkl. Dump-Begrenzung, Werbe-ID, Aktivitätsverlauf, Consumer-Apps, WER, LLMNR &amp; AI Recall. Vor jedem Schreibvorgang wird ein Rollback-Snapshot erzeugt."
+                                       TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Button Content="Alle 10 BSI/CIS-Regeln anwenden" Style="{StaticResource PrimaryButtonStyle}" Click="BtnApplyPrivacy_Click" Margin="0,0,10,0"/>
+                                <Button Content="Neu prüfen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefreshAll_Click"/>
+                            </StackPanel>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <ItemsControl x:Name="PrivacyListControl">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#020617" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="8" Padding="11" Margin="0,0,0,7">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" Foreground="#F8FAFC"/>
+                                                        <TextBlock Text="{Binding PathDisplay}" FontFamily="Consolas" FontSize="10.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                                                        <TextBlock Text="{Binding Source}" FontSize="10.5" Foreground="#38BDF8"/>
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="{Binding StatusText}" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="Bold" FontSize="12">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#F59E0B"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsHardened}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#10B981"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- EVENT HORIZON AI DNS -->
+                    <ScrollViewer x:Name="ViewDns" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Event Horizon AI DNS-Inspektor (100 % Lokal)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Berechnet Shannon-Entropie H(X), Bigramm-Anomalie, CNAME-Cloaking und Zero-Breakage-Whitelist direkt im Speicher (< 2 ms, null Cloud-Upload)."
+                                       TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
+
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Domain prüfen (z. B. x9k2m8q7p4z1.top, metrics.shop-example.de, fritz.box):" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtDnsDomain" Grid.Column="0" Background="#020617" Foreground="#F8FAFC" BorderBrush="#334155" BorderThickness="1" Padding="10,8" FontFamily="Consolas" FontSize="13" Text="x9k2m8q7p4z1.top" Margin="0,0,10,0"/>
+                                        <Button Grid.Column="1" Content="Lokal analysieren" Style="{StaticResource PrimaryButtonStyle}" Click="BtnAnalyzeDns_Click"/>
+                                    </Grid>
+                                    <TextBlock x:Name="TxtDnsResult" FontFamily="Consolas" FontSize="12.5" Foreground="#38BDF8" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- PC-DOKTOR -->
+                    <ScrollViewer x:Name="ViewDoctor" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Wissenschaftlicher PC-Doktor (Kein Snake-Oil)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Echte Windows-Bordmittel statt riskanter Registry-Cleaner: Integritätsprüfung via DISM/SFC, sicheres SSD-TRIM und Hardware-Überblick."
+                                       TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
+
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                                <TextBlock x:Name="TxtDoctorSummary" FontFamily="Consolas" FontSize="12.5" Foreground="#E2E8F0" TextWrapping="Wrap"/>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Button Content="DISM Integritäts-Check" Style="{StaticResource PrimaryButtonStyle}" Click="BtnRunDism_Click" Margin="0,0,10,0"/>
+                                <Button Content="SSD TRIM (C:) ausführen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRunTrim_Click" Margin="0,0,10,0"/>
+                                <Button Content="Hardware-Status aktualisieren" Style="{StaticResource SecondaryButtonStyle}" Click="BtnRefreshAll_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- ROLLBACK-CENTER -->
+                    <ScrollViewer x:Name="ViewRollback" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Rollback-Center (100 % Reversibel)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Jede Änderung an Browser- oder System-Policies wird vorab als JSON-Snapshot gespeichert und kann hier mit einem Klick exakt rückgängig gemacht werden."
+                                       TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
+
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <ListBox x:Name="SnapshotListBox" Height="220" Background="#020617" Foreground="#E2E8F0" BorderBrush="#1E293B" DisplayMemberPath="DisplayLabel"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button Content="Ausgewählten Snapshot wiederherstellen" Style="{StaticResource PrimaryButtonStyle}" Click="BtnRestoreSnapshot_Click" Margin="0,0,10,0"/>
+                                        <Button Content="Backup-Ordner im Explorer öffnen" Style="{StaticResource SecondaryButtonStyle}" Click="BtnOpenBackupFolder_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- HANDBUCH & RECHT -->
+                    <ScrollViewer x:Name="ViewHelp" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
+                        <StackPanel>
+                            <TextBlock Text="Offline-Handbuch, Datenschutz &amp; Lizenzen" FontSize="22" FontWeight="Bold"/>
+                            <Border Style="{StaticResource CardStyle}" Margin="0,12,0,0">
+                                <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="20" Foreground="#CBD5E1">
+                                    <Run FontWeight="Bold" Foreground="#38BDF8" Text="1. 100 % Native Desktop-App (0 % Browser / 0 % WebView2)"/>
+                                    <LineBreak/>
+                                    Diese Variante läuft vollständig nativ unter Windows (.NET 8 WPF) ohne WebView2, ohne Electron und ohne lokalen Webserver. Ein Klick auf „✕“ legt AegisHorizon ins Windows-Tasksymbol neben der Uhr ab. Per Rechtsklick auf das Tasksymbol lässt sich das Programm jederzeit steuern oder komplett beenden.
+                                    <LineBreak/><LineBreak/>
+                                    <Run FontWeight="Bold" Foreground="#10B981" Text="2. Datenschutz (DSGVO / TDDDG / EU AI Act – Null-Telemetrie)"/>
+                                    <LineBreak/>
+                                    AegisHorizon erhebt, speichert extern oder überträgt keinerlei personenbezogene Daten, Nutzungsstatistiken oder Absturzberichte. Alle Scans, KI-Entropie-Analysen, Policies und Rollback-Snapshots bleiben zu 100 % lokal auf deinem Gerät.
+                                    <LineBreak/><LineBreak/>
+                                    <Run FontWeight="Bold" Foreground="#F59E0B" Text="3. Lizenz &amp; Markenrecht (§ 202a–c StGB)"/>
+                                    <LineBreak/>
+                                    Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon / AegisCare Open Science Project — Veröffentlicht unter der MIT-Lizenz („AS IS“, ohne Gewähr). Repository: https://github.com/chrisbinda99-a11y/AegisHorizon. Ausschließlich für eigene Systeme und rein defensive Sicherheitszwecke (§ 202a–c StGB). Windows®, Microsoft Edge®, Google Chrome®, Mozilla Firefox®, Brave®, Vivaldi®, Opera®, Tor® und WireGuard® sind Marken ihrer jeweiligen Eigentümer.
+                                </TextBlock>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- LIVE-PROTOKOLL UNTEN -->
+                    <Border Grid.Row="1" Background="#070C16" BorderBrush="#1E293B" BorderThickness="0,1,0,0" Padding="14,8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="LOKALES AKTIVITÄTSPROTOKOLL" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" Margin="0,0,0,4"/>
+                            <TextBox x:Name="TxtLog" IsReadOnly="True" Background="Transparent" Foreground="#94A3B8" BorderThickness="0"
+                                     FontFamily="Consolas" FontSize="11.5" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

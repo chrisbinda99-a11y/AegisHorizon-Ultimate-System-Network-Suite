@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>AegisHorizon</AssemblyName>
+    <RootNamespace>AegisHorizon</RootNamespace>
+    <Product>AegisHorizon — Ultimate System &amp; Network Suite (Native WPF)</Product>
+    <Company>Tiktakticus</Company>
+    <Authors>Tiktakticus (chrisbinda99-a11y)</Authors>
+    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon / AegisCare Open Science Project (MIT)</Copyright>
+    <Description>100% Native .NET 8 WPF Windows Privacy, Zero-RAM Browser-Shield, Event Horizon Local AI DNS &amp; PC-Doctor Suite (0% Browser, 0% WebView2)</Description>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,9 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community in verifying that this package's contents are trustworthy.
+
+1. Official Release Source:
+   https://github.com/chrisbinda99-a11y/AegisHorizon/releases/tag/v1.0.0
+2. Verify SHA-256 Checksum against SHA256SUMS.txt published alongside the release:
+   Get-FileHash .\AegisHorizon_v1.0.0_Setup_x64.exe -Algorithm SHA256
+3. Binary Policy:
+   Built deterministically from source via build-exe/build_exe.ps1 with zero UPX packing and zero obfuscation. CycloneDX and SPDX SBOMs are published with each release.

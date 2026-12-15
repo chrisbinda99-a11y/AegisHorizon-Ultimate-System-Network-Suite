@@ -1,0 +1,29 @@
+title = "AegisHorizon Gitleaks Secret Prevention Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "wireguard-private-key"
+description = "WireGuard PrivateKey or PresharedKey"
+regex = '''(?i)(PrivateKey|PresharedKey)\s*=\s*[A-Za-z0-9+/]{42,44}='''
+tags = ["key", "wireguard", "vpn"]
+
+[[rules]]
+id = "windows-local-user-path"
+description = "Hardcoded Windows personal profile path"
+regex = '''(?i)C:\\Users\\(?!Public|Default|<Name>)[A-Za-z0-9._-]+\\'''
+tags = ["privacy", "path"]
+
+[[rules]]
+id = "unix-home-path"
+description = "Hardcoded local Unix/macOS user home path"
+regex = '''(?i)(/Users/|/home/)(?!appuser|runner|example)[A-Za-z0-9._-]+/'''
+tags = ["privacy", "path"]
+
+[allowlist]
+description = "Allow documentation examples and test fixtures"
+paths = [
+  '''^tools/github-clean/clean_for_github\.ps1$''',
+  '''^\.env\.example$'''
+]
