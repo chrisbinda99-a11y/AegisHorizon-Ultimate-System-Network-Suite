@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -10,6 +10,7 @@ import {
   Menu,
   Moon,
   Radio,
+  Rocket,
   RotateCcw,
   Shield,
   Sun,
@@ -39,6 +40,15 @@ import { NetworkVpnView } from './components/NetworkVpnView';
 import { RecoveryView } from './components/RecoveryView';
 import { FusionMatrixView } from './components/FusionMatrixView';
 import { HelpLegalModal } from './components/HelpLegalModal';
+
+const IS_INTERNAL_DEV = import.meta.env.VITE_BUILD_CHANNEL === 'internal-dev';
+const InternalReleasePublishView = IS_INTERNAL_DEV
+  ? lazy(() =>
+      import('./components/ReleasePublishView').then((m) => ({
+        default: m.ReleasePublishView,
+      }))
+    )
+  : null;
 
 function loadInitialState(): SuiteState {
   const fresh = createInitialSuiteState();
@@ -127,6 +137,9 @@ export default function App() {
     { id: 'network', labelDe: 'VPN & Firewall', labelEn: 'VPN & Firewall', icon: GlobeLock },
     { id: 'recovery', labelDe: 'Rollback-Center', labelEn: 'Rollback Center', icon: RotateCcw },
     { id: 'fusion', labelDe: 'Fusions-Matrix', labelEn: 'Fusion Matrix', icon: Layers },
+    ...(IS_INTERNAL_DEV
+      ? ([{ id: 'release', labelDe: 'Release & Publish', labelEn: 'Release & Publish', icon: Rocket }] as const)
+      : []),
   ];
 
   const currentNavMeta = navItems.find((n) => n.id === activeNav) ?? navItems[0];
@@ -606,6 +619,12 @@ export default function App() {
           )}
 
           {activeNav === 'fusion' && <FusionMatrixView lang={lang} state={state} />}
+
+          {IS_INTERNAL_DEV && activeNav === 'release' && InternalReleasePublishView && (
+            <Suspense fallback={null}>
+              <InternalReleasePublishView lang={lang} />
+            </Suspense>
+          )}
         </main>
       </div>
 

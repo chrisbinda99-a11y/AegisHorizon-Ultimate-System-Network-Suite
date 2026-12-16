@@ -27,7 +27,7 @@ Alle Texte basieren 1:1 auf dem realen Funktionsumfang von **AegisHorizon — Ul
 ## 6. 1.500–2.000 Zeichen (Ausführliche Plattform-Beschreibung)
 
 ### Deutsch (1.662 Zeichen)
-AegisHorizon — Ultimate System & Network Suite ist eine 100 % offline-fähige, telemetriefreie Open-Source-Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer einheitlichen Oberfläche vereint.
+AegisHorizon — Ultimate System & Network Suite ist eine 100 % offline-fähige, telemetriefreie proprietäre Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer einheitlichen Oberfläche vereint.
 
 Statt riskanter „Snake-Oil“-Werkzeuge wie Registry-Cleaner, SSD-Defragmentierung oder blindem Abschalten von Windows Defender und Windows Update setzt AegisHorizon konsequent auf anerkannte Standards (BSI SiSyPHuS, CIS Benchmark Level 1, Microsoft Learn und NIST SP 800-88 Rev. 2) sowie einen zentralen Transaktions- und Rollback-Kern (UnifiedRecoveryCoordinator).
 
@@ -39,7 +39,7 @@ Kernfunktionen im Überblick:
 - Event Horizon AI DNS-Blackhole & WireGuard®: 100 % lokale Shannon-Entropie- und N-Gramm-DGA-Analyse (< 2 ms Latenz, null Cloud-Upload), CNAME-Cloaking-Filter, Zero-Breakage-Whitelist (fritz.box, OCSP, NTP), WFP-Kill-Switch mit Split-LAN-Ausnahme sowie exportierbare PowerShell-Apply- und Rollback-Skripte.
 
 ### English (1.608 characters)
-AegisHorizon — Ultimate System & Network Suite is a 100% offline-first, zero-telemetry open-source command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons.
+AegisHorizon — Ultimate System & Network Suite is a 100% offline-first, zero-telemetry proprietary command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons.
 
 Instead of harmful "snake-oil" tweaks such as registry cleaners, SSD defragmentation, or blindly disabling Windows Defender and Windows Update, AegisHorizon strictly follows documented engineering standards (BSI SiSyPHuS, CIS Microsoft Windows 11 Benchmark Level 1, Microsoft Learn, and NIST SP 800-88 Rev. 2) backed by an atomic transactional rollback kernel (UnifiedRecoveryCoordinator).
 

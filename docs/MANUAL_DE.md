@@ -1,6 +1,6 @@
 # AegisHorizon — Benutzerhandbuch (Deutsch)
 
-**Version:** 1.0.0 · **Lizenz:** MIT · **Datenschutz:** 100 % Offline-First / Null-Telemetrie
+**Version:** 1.0.0 · **Lizenz:** Proprietary (All Rights Reserved, siehe `LICENSE`) · **Datenschutz:** 100 % Offline-First / Null-Telemetrie
 
 ## 1. Übersicht & Sicherheitsphilosophie
 
@@ -70,3 +70,8 @@ Grundprinzipien („Do No Harm“):
 
 - `Alt + H`: Öffnet das Offline-Handbuch, die DSGVO-/EU-AI-Act-Datenschutzerklärung, EULA und Drittanbieter-Lizenzen.
 - `Esc`: Schließt geöffnete Dialoge.
+
+## 5. Windows-Build-Hinweise (Pfad-Sonderzeichen & Node.js v26 `allowScripts`)
+
+- **Pfad mit `&`, `^`, `%`, `!` oder Klammern:** `build-exe\build_exe.ps1` erkennt `cmd.exe`-kritische Zeichen im Projektpfad automatisch, erstellt für den Build eine temporäre NTFS-Junction unter `%TEMP%` und ruft TypeScript (`tsc`), `tsx` und `vite` direkt über `node` (ohne `.cmd`-Shims) auf. Empfehlung: Projektordner ohne Sonderzeichen benennen (z. B. `aegishorizon-suite`).
+- **`esbuild` / `npm warn install-scripts`:** Blockiert modernes npm (Node.js v26+) das Postinstall-Skript von `esbuild`, meldet `build_exe.ps1` dies sofort vor dem Vite-Build. Behebung über `npm install-scripts approve esbuild && npm rebuild esbuild` oder direkt via `build-exe\BUILD_EXE.bat -ApproveEsbuild`.

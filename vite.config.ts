@@ -5,7 +5,20 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const buildChannel =
+    process.env.AEGIS_BUILD_CHANNEL === 'internal-dev' ||
+    process.env.VITE_BUILD_CHANNEL === 'internal-dev'
+      ? 'internal-dev'
+      : 'public';
+  const isInternalDev = buildChannel === 'internal-dev';
+
   return {
+    define: {
+      'import.meta.env.VITE_BUILD_CHANNEL': JSON.stringify(buildChannel),
+    },
+    build: {
+      sourcemap: isInternalDev ? true : false,
+    },
     plugins: [
       react(),
       tailwindcss(),

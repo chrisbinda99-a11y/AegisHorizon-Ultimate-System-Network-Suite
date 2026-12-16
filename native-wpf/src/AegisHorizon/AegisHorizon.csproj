@@ -4,6 +4,7 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
@@ -13,12 +14,18 @@
     <Product>AegisHorizon — Ultimate System &amp; Network Suite (Native WPF)</Product>
     <Company>Tiktakticus</Company>
     <Authors>Tiktakticus (chrisbinda99-a11y)</Authors>
-    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon / AegisCare Open Science Project (MIT)</Copyright>
+    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y). All Rights Reserved.</Copyright>
     <Description>100% Native .NET 8 WPF Windows Privacy, Zero-RAM Browser-Shield, Event Horizon Local AI DNS &amp; PC-Doctor Suite (0% Browser, 0% WebView2)</Description>
     <Version>1.0.0</Version>
     <FileVersion>1.0.0.0</FileVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Deterministic>true</Deterministic>
+    <AegisBuildChannel Condition="'$(AegisBuildChannel)' == ''">public</AegisBuildChannel>
+    <DefineConstants Condition="'$(AegisBuildChannel)' == 'internal-dev'">$(DefineConstants);INTERNAL_DEV</DefineConstants>
+    <ContinuousIntegrationBuild Condition="'$(AegisBuildChannel)' != 'internal-dev'">true</ContinuousIntegrationBuild>
+    <PathMap Condition="'$(AegisBuildChannel)' != 'internal-dev'">$(MSBuildProjectDirectory)=/_/</PathMap>
+    <DebugType Condition="'$(AegisBuildChannel)' != 'internal-dev'">none</DebugType>
+    <DebugSymbols Condition="'$(AegisBuildChannel)' != 'internal-dev'">false</DebugSymbols>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>

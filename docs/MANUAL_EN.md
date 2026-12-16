@@ -1,6 +1,6 @@
 # AegisHorizon — User Manual (English)
 
-**Version:** 1.0.0 · **License:** MIT · **Privacy:** 100% Offline-First / Zero Telemetry
+**Version:** 1.0.0 · **License:** Proprietary (All Rights Reserved, see `LICENSE`) · **Privacy:** 100% Offline-First / Zero Telemetry
 
 ## 1. Overview & Scientific Principles
 
@@ -55,3 +55,7 @@ Core "Do No Harm" invariants:
 - `Alt + H`: Open/close the offline Help, Manual, Privacy & Legal dialog.
 - `Esc`: Close modal dialogs.
 - Uninstalling via Windows *Apps & Features* automatically executes DNS and policy rollback.
+
+## 4. Windows Build Troubleshooting (Path Special Characters & Node.js v26 `allowScripts`)
+- **Folders containing `&`, `^`, `%`, `!`, or parentheses:** `build-exe\build_exe.ps1` automatically detects `cmd.exe`-unsafe characters in the repository path, creates a temporary NTFS junction under `%TEMP%`, and invokes `tsc`, `tsx`, and `vite` directly via `node` (bypassing `.cmd` shims). Renaming the folder to a plain name such as `aegishorizon-suite` is still recommended.
+- **`esbuild` blocked by `npm warn install-scripts` (`allowScripts`):** On Node.js v26+ / modern npm, `build_exe.ps1` probes `esbuild` right after `npm install`. Approve it once via `npm install-scripts approve esbuild && npm rebuild esbuild`, or run `build-exe\BUILD_EXE.bat -ApproveEsbuild`.

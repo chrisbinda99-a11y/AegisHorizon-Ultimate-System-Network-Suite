@@ -15,12 +15,10 @@ If you discover a security vulnerability, privilege-escalation bug, DNS leak, or
 - **Remediation Target:** Coordinated fix and security advisory within 30 days (aligned with EU Cyber Resilience Act vulnerability handling practices)
 
 ## Binary Integrity Verification (SHA-256)
-Every official release publishes `dist/SHA256SUMS.txt` alongside CycloneDX (`sbom.cdx.json`) and SPDX (`sbom.spdx.json`) Software Bills of Materials. Verify downloads before execution:
+Every official GitHub release publishes `AegisHorizon_v1.0.0_Setup_x64.exe` and `dist/SHA256SUMS.txt` alongside CycloneDX (`sbom.cdx.json`) and SPDX (`sbom.spdx.json`) Software Bills of Materials (Portable & Native binaries are excluded from public GitHub releases; end-user Store builds are signed directly by the Microsoft Store):
 
 ```powershell
 Get-FileHash .\AegisHorizon_v1.0.0_Setup_x64.exe -Algorithm SHA256
-Get-FileHash .\AegisHorizon_v1.0.0_Portable_x64.exe -Algorithm SHA256
-Get-FileHash .\AegisHorizon_v1.0.0_NativeWPF_x64.exe -Algorithm SHA256
 ```
 
 Compare the output strictly against `SHA256SUMS.txt`. AegisHorizon binaries are **never** packed with UPX, obfuscated, or crypter-wrapped.

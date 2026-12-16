@@ -1,4 +1,4 @@
-name: Release AegisHorizon (Windows Portable + Setup + SBOM + Provenance)
+name: Release AegisHorizon (Windows Setup + SBOM + Provenance — Portable Protected)
 
 on:
   push:
@@ -37,19 +37,23 @@ jobs:
         run: |
           npm install --legacy-peer-deps
           npm run lint
-          npx --yes tsx --test src/core/suite.test.ts
+          npm test
           pwsh -File tools/github-clean/clean_for_github.ps1
 
-      - name: Build Portable EXE, Setup EXE, Native WPF EXE, SHA256SUMS & SBOM
+      - name: Build Portable EXE, Setup EXE, Native WPF EXE, Sync Manifests, SHA256SUMS & SBOM
         shell: pwsh
+        env:
+          AEGIS_BUILD_CHANNEL: public
+          VITE_BUILD_CHANNEL: public
         run: |
           $tag = "${{ github.ref_name }}"
           $ver = if ($tag -match '^v(.+)$') { $Matches[1] } else { "1.0.0" }
-          pwsh -File build-exe/build_exe.ps1 -Version $ver
-          pwsh -File native-wpf/CREATE_NATIVE_WPF_EXE.ps1 -Version $ver
-          pwsh -File release/verify_release.ps1
+          pwsh -File build-exe/build_exe.ps1 -Version $ver -BuildChannel public
+          pwsh -File native-wpf/CREATE_NATIVE_WPF_EXE.ps1 -Version $ver -BuildChannel public
+          pwsh -File release/sync_release_manifests.ps1 -Version $ver
+          pwsh -File release/verify_release.ps1 -StrictRelease
 
-      - name: Verify Built Single-File EXEs & Smoke-Test Startup (No 0x80070003)
+      - name: Verify Built Single-File EXEs, 1-Click Extraction & Smoke-Test Startup (No 0x80070003)
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
@@ -57,7 +61,8 @@ jobs:
           $expected = @(
             "dist/AegisHorizon_v${ver}_Portable_x64.exe",
             "dist/AegisHorizon_v${ver}_NativeWPF_x64.exe",
-            "dist/AegisHorizon_v${ver}_Setup_x64.exe"
+            "dist/AegisHorizon_v${ver}_Setup_x64.exe",
+            "dist/AegisHorizon_v${ver}_Portable_Bundle.zip"
           )
           foreach ($f in $expected) {
             if (-not (Test-Path $f)) { throw "Fehlendes Build-Artefakt: $f" }
@@ -65,16 +70,25 @@ jobs:
             Write-Host "OK: $f ($sizeMb MB)"
           }
           $sums = Get-Content "dist/SHA256SUMS.txt" -Raw
-          foreach ($name in @("AegisHorizon_v${ver}_Portable_x64.exe", "AegisHorizon_v${ver}_NativeWPF_x64.exe", "AegisHorizon_v${ver}_Setup_x64.exe")) {
+          foreach ($name in @("AegisHorizon_v${ver}_Portable_x64.exe", "AegisHorizon_v${ver}_NativeWPF_x64.exe", "AegisHorizon_v${ver}_Setup_x64.exe", "AegisHorizon_v${ver}_Portable_Bundle.zip")) {
             if ($sums -notmatch [regex]::Escape($name)) { throw "SHA256SUMS.txt enthält keinen Eintrag für $name" }
           }
 
           $crashLog = Join-Path $env:LOCALAPPDATA "AegisHorizon\crash.log"
           if (Test-Path $crashLog) { Remove-Item $crashLog -Force }
 
-          # Smoke-Test Native WPF EXE standalone (copied outside repo dist to ensure 0 external path dependency)
+          # Smoke-Test 1-Click CLI Extraction (--extract-only)
           $smokeDir = Join-Path $env:RUNNER_TEMP "smoke_isolated"
+          $extractCheckDir = Join-Path $env:RUNNER_TEMP "smoke_extract_only"
           New-Item -ItemType Directory -Force -Path $smokeDir | Out-Null
+          $portIso = Join-Path $smokeDir "AegisHorizon_Portable.exe"
+          Copy-Item "dist/AegisHorizon_v${ver}_Portable_x64.exe" $portIso -Force
+          & $portIso --extract-only $extractCheckDir
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $extractCheckDir "index.html"))) {
+            throw "1-Klick-Extraction (--extract-only) fehlgeschlagen!"
+          }
+
+          # Smoke-Test Native WPF EXE standalone (copied outside repo dist to ensure 0 external path dependency)
           $nativeIso = Join-Path $smokeDir "AegisHorizon_Native.exe"
           Copy-Item "dist/AegisHorizon_v${ver}_NativeWPF_x64.exe" $nativeIso -Force
           $pNat = Start-Process -FilePath $nativeIso -ArgumentList "--minimized" -PassThru
@@ -86,8 +100,6 @@ jobs:
           if (-not $pNat.HasExited) { Stop-Process -Id $pNat.Id -Force }
 
           # Smoke-Test WebView2 Portable EXE standalone in isolated directory
-          $portIso = Join-Path $smokeDir "AegisHorizon_Portable.exe"
-          Copy-Item "dist/AegisHorizon_v${ver}_Portable_x64.exe" $portIso -Force
           $pPort = Start-Process -FilePath $portIso -PassThru
           Start-Sleep -Seconds 5
           if ($pPort.HasExited -and $pPort.ExitCode -ne 0) {
@@ -105,23 +117,19 @@ jobs:
             $logContent = Get-Content $crashLog -Raw
             throw "Unerwartetes crash.log beim Smoke-Test erzeugt:`n$logContent"
           }
-          Write-Host "Smoke-Test bestanden: Beide Single-File-EXEs starten isoliert ohne Pfad-Fehler."
+          Write-Host "Smoke-Test bestanden: 1-Klick-Extraction & beide Single-File-EXEs laufen isoliert ohne Pfad-Fehler."
 
       - name: Generate GitHub Build Provenance Attestation
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
-            dist/*_Portable_x64.exe
-            dist/*_NativeWPF_x64.exe
             dist/*_Setup_x64.exe
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release (Protected Portable Binaries Excluded)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/*_Portable_x64.exe
-            dist/*_NativeWPF_x64.exe
             dist/*_Setup_x64.exe
             dist/SHA256SUMS.txt
             dist/*.cdx.json

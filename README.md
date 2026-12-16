@@ -2,7 +2,7 @@
 
 ![Version](https://img.shields.io/badge/Version-1.0.0-0284C7?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64%20%7C%20WebView2-0F172A?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-16A34A?style=flat-square)
+![License](https://img.shields.io/badge/License-Proprietary%20(All%20Rights%20Reserved)-1E293B?style=flat-square)
 ![Telemetry](https://img.shields.io/badge/Telemetry-0%25%20Zero--Telemetry-16A34A?style=flat-square)
 ![Rollback](https://img.shields.io/badge/Rollback-100%25%20Reversible-0284C7?style=flat-square)
 
@@ -105,21 +105,18 @@ flowchart TB
 
 ## Installation, Download & 1-Klick-EXE-Build
 
-### Fertige Windows-Pakete
-- **Setup-Installer:** `AegisHorizon_v1.0.0_Setup_x64.exe` (DE/EN, Silent-Install: `/VERYSILENT /NORESTART`, Uninstaller führt automatischen DNS-/WFP-Rollback aus)
-- **Portable-Version:** `AegisHorizon_v1.0.0_Portable_x64.exe` (keine Installation erforderlich)
-- **Paketmanager:** Fertige Manifeste unter `release/winget/`, `release/scoop/` und `release/chocolatey/`.
+### Fertige Windows-Pakete & Vertriebskanäle
+- **Setup-Installer (Offizieller Vertrieb / Microsoft Store Win32):** `AegisHorizon_v1.0.0_Setup_x64.exe` (DE/EN, Silent-Flags: `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`, Uninstaller führt automatischen DNS-/WFP-Rollback aus).
+- **Geschützte Portable- & Native-WPF-Builds (nicht auf GitHub veröffentlicht):** `AegisHorizon_v1.0.0_Portable_x64.exe` (inkl. `--extract-only [Zielordner]` & `--minimized`) sowie `AegisHorizon_v1.0.0_NativeWPF_x64.exe` werden aus Kopierschutzgründen **strikt von öffentlichen GitHub-Releases ausgeschlossen** und ausschließlich lokal bzw. über offizielle Store-/Setup-Kanäle vertrieben.
+- **Build-Kanäle (`AEGIS_BUILD_CHANNEL`):** Standardmäßig baut die Pipeline im **`public`**-Kanal (ohne interne Publish-UI, ohne `.map`-Source-Maps, ohne `.pdb`-Debug-Symbole). Nur lokal mit `AEGIS_BUILD_CHANNEL=internal-dev` werden Maintainer-Publish-Werkzeuge eingebunden.
 
-### Selbst kompilieren (1-Klick-EXE unter Windows)
-- **WebView2 Portable + Setup Installer (`Portable_x64.exe` & `Setup_x64.exe`):**
+### Selbst kompilieren & Upload-Paket bauen (1-Klick-Master-Build unter Windows)
+- **Kompletter 1-Klick-Master-Build (alle EXEs + `--extract-only`-Check + SHA-256 + Store-Logos + `dist/upload-ready/` + `-StrictRelease`):**
 ```bat
-build-exe\BUILD_EXE.bat
+1-CLICK_BUILD_ALL.bat
 ```
-- **100 % Native .NET 8 WPF Single-File EXE (0 % Browser / 0 % WebView2):**
-```bat
-native-wpf\BUILD_NATIVE_EXE.bat
-```
-Beide Build-Skripte prüfen die benötigten SDKs automatisch, verzichten strikt auf UPX/Obfuskation, betten vollständige PE-Metadaten + Multi-Size-Icons ein und aktualisieren `dist/SHA256SUMS.txt`.
+- **Einzel-Builds:** `build-exe\BUILD_EXE.bat` (WebView2 + Inno Setup 6, Standard `public`) · `native-wpf\BUILD_NATIVE_EXE.bat` (100 % Native WPF, Standard `public`) · `release\publish\PUBLISH_ALL_DRYRUN.bat` (lokaler Maintainer Dry-Run).
+Alle Build-Skripte prüfen die benötigten SDKs automatisch, verzichten strikt auf UPX/Obfuskation, betten vollständige PE-Metadaten + Multi-Size-Icons ein und erzeugen `dist/SHA256SUMS.txt` sowie CycloneDX 1.5 & SPDX 2.3 SBOMs.
 
 ### Entwicklung & Unit-Tests
 ```bash
@@ -143,10 +140,12 @@ Get-Content .\dist\SHA256SUMS.txt
 
 ## Häufige Fragen (FAQ & Fehlerbehebung)
 
-1. **Windows SmartScreen zeigt beim Start eine Warnung an:** Neue, noch nicht hochfrequentierte Open-Source-Binaries lösen SmartScreen aus, bis Reputation oder Code-Signing aufgebaut ist. Prüfe die `SHA256SUMS.txt`, sieh den Quellcode ein oder signiere per SignPath.io / Azure Trusted Signing (Anleitung in `release/UPLOAD_SAFETY_CHECKLIST.md`).
+1. **Windows SmartScreen zeigt beim Start eine Warnung an:** Neue, noch nicht hochfrequentierte Binaries lösen SmartScreen aus, bis Reputation oder Code-Signing aufgebaut ist. Prüfe die `SHA256SUMS.txt` oder beziehe signierte Builds über den Microsoft Store / Azure Trusted Signing (Anleitung in `release/UPLOAD_SAFETY_CHECKLIST.md`).
 2. **Warum bleibt Tor Browser unverändert?** Jede abweichende Browser-Policy macht den Tor-Browser-Fingerprint einzigartig und schwächt die Anonymität. AegisHorizon schützt Tor Browser daher explizit vor Änderungen.
 3. **Warum gibt es keinen Registry-Cleaner oder SSD-Defragmentierer?** Beide Methoden gelten nach aktuellem Stand der Technik (Microsoft Learn / BSI) als wirkungslos bis schädlich. AegisHorizon nutzt stattdessen DISM/SFC, WHQL-Audits und reines SSD-TRIM.
 4. **Wie stelle ich den Ursprungszustand wieder her?** Klicke im **Rollback-Center** auf **„1-Klick Gesamt-Rollback“** oder führe `AegisHorizon_Full_Rollback.ps1` als Administrator aus. Bei Deinstallation über das Setup wird der Reset automatisch ausgelöst.
+5. **Windows-Build bricht in Ordnern mit `&` oder Klammern ab:** `cmd.exe` zerlegt ungeschützte `.cmd`-Pfade am `&`-Zeichen (z. B. `...-system-&-network-suite(6)`). `build_exe.ps1` erkennt Sonderzeichen (`&`, `^`, `%`, `!`, `()`) automatisch, nutzt eine saubere temporäre NTFS-Junction und ruft `tsc`/`tsx`/`vite` direkt über `node` auf. Für maximale Kompatibilität empfiehlt sich dennoch ein einfacher Ordnername ohne Sonderzeichen (z. B. `C:\Dev\aegishorizon-suite`).
+6. **`npm warn install-scripts` / `esbuild` unter Node.js v26+:** Moderne npm-Versionen blockieren Postinstall-Skripte (`allowScripts`), wodurch die `esbuild`-Binary fehlen kann. `build_exe.ps1` prüft `esbuild` direkt nach `npm install`. Zur Freigabe einmalig `npm install-scripts approve esbuild && npm rebuild esbuild` ausführen oder den Build direkt mit `build-exe\BUILD_EXE.bat -ApproveEsbuild` starten.
 
 ---
 
@@ -155,4 +154,4 @@ Get-Content .\dist\SHA256SUMS.txt
 - **Publisher / Maintainer:** **Tiktakticus** ([`@chrisbinda99-a11y`](https://github.com/chrisbinda99-a11y))
 - **Issues & Support:** [GitHub Issues](https://github.com/chrisbinda99-a11y/AegisHorizon/issues) · **Security Advisories:** [Private Vulnerability Reporting](https://github.com/chrisbinda99-a11y/AegisHorizon/security/advisories/new) · **Kontakt:** `chrisbinda99-a11y@users.noreply.github.com`
 - **Siehe auch (Ökosystem):** [`Win11_NetMax_WireGuard_Pro`](https://github.com/chrisbinda99-a11y/Win11_NetMax_WireGuard_Pro)
-- **Lizenz & Compliance:** Veröffentlicht unter der [MIT-Lizenz](LICENSE). Siehe [legal/EULA_AND_DISCLAIMER_DE_EN.md](legal/EULA_AND_DISCLAIMER_DE_EN.md), [legal/PRIVACY.md](legal/PRIVACY.md), [legal/SECURITY.md](legal/SECURITY.md), [legal/THIRD_PARTY_NOTICES.md](legal/THIRD_PARTY_NOTICES.md) und [CHANGELOG.md](CHANGELOG.md).
+- **Lizenz & Compliance:** Proprietäre Software (**All Rights Reserved**, siehe [LICENSE](LICENSE)). Unbefugtes Kopieren, Re-Hosting oder Weiterverbreiten ist untersagt. Siehe [legal/EULA_AND_DISCLAIMER_DE_EN.md](legal/EULA_AND_DISCLAIMER_DE_EN.md), [legal/PRIVACY.md](legal/PRIVACY.md), [legal/SECURITY.md](legal/SECURITY.md), [legal/THIRD_PARTY_NOTICES.md](legal/THIRD_PARTY_NOTICES.md) und [CHANGELOG.md](CHANGELOG.md).

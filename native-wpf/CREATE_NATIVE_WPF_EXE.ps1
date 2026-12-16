@@ -5,7 +5,9 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Version = "1.0.0"
+  [string]$Version = "1.0.0",
+  [ValidateSet("public", "internal-dev")]
+  [string]$BuildChannel = "public"
 )
 
 Set-StrictMode -Version Latest
@@ -74,10 +76,10 @@ function New-AppIconFile([string]$IcoPath) {
     try {
         $bw.Write([uint16]0)
         $bw.Write([uint16]1)
-        $bw.Write([uint16]$sizes.Count)
+        $bw.Write([uint16]@($sizes).Count)
 
-        $offset = 6 + (16 * $sizes.Count)
-        for ($i = 0; $i -lt $sizes.Count; $i++) {
+        $offset = 6 + (16 * @($sizes).Count)
+        for ($i = 0; $i -lt @($sizes).Count; $i++) {
             $dim = if ($sizes[$i] -ge 256) { [byte]0 } else { [byte]$sizes[$i] }
             $bytes = $pngBuffers[$i]
             $bw.Write($dim)
@@ -106,16 +108,26 @@ New-AppIconFile -IcoPath (Join-Path $AssetsDir "app.ico")
 
 if (Test-Path -LiteralPath $PublishTmp) { Remove-Item -LiteralPath $PublishTmp -Recurse -Force }
 
+$DotnetCiBuild = if ($BuildChannel -eq "internal-dev") { "false" } else { "true" }
+$DotnetDebugType = if ($BuildChannel -eq "internal-dev") { "portable" } else { "none" }
+$DotnetDebugSymbols = if ($BuildChannel -eq "internal-dev") { "true" } else { "false" }
+
 & dotnet publish (Join-Path $SrcDir "AegisHorizon.csproj") `
     -c Release -r win-x64 --self-contained true `
     -p:PublishSingleFile=true `
     -p:IncludeNativeLibrariesForSelfExtract=true `
     -p:IncludeAllContentForSelfExtract=true `
     -p:EnableCompressionInSingleFile=true `
-    -p:DebugType=none -p:DebugSymbols=false `
+    -p:AegisBuildChannel=$BuildChannel `
+    -p:ContinuousIntegrationBuild=$DotnetCiBuild `
+    -p:DebugType=$DotnetDebugType -p:DebugSymbols=$DotnetDebugSymbols `
     -p:Version=$Version `
     -o $PublishTmp
-if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish für Native WPF fehlgeschlagen (ExitCode $LASTEXITCODE)." }
+if ($LASTEXITCODE -ne 0) { Write-Error "dotnet publish fuer Native WPF fehlgeschlagen (ExitCode $LASTEXITCODE)." }
+
+if ($BuildChannel -eq "public") {
+    Get-ChildItem -LiteralPath $PublishTmp -Filter "*.pdb" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+}
 
 $SourceExe = Join-Path $PublishTmp "AegisHorizon.exe"
 $NativeExe = Join-Path $DistDir "AegisHorizon_v${Version}_NativeWPF_x64.exe"

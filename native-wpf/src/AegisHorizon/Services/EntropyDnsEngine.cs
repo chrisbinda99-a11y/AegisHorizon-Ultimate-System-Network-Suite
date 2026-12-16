@@ -24,11 +24,16 @@ namespace AegisHorizon.Services
             "ocsp.digicert.com", "windowsupdate.microsoft.com", "login.microsoftonline.com"
         };
 
-        private static readonly string[] TrackerPatterns =
+        private static readonly string[] TrackerDomains =
         {
             "doubleclick.net", "googlesyndication.com", "google-analytics.com",
             "telemetry.microsoft.com", "vortex.data.microsoft.com", "adservice.google.com",
-            "pixel.facebook.com", "metrics.icloud.com", "telemetry.", "tracking.", "adserver."
+            "pixel.facebook.com", "metrics.icloud.com"
+        };
+
+        private static readonly string[] TrackerLabelPrefixes =
+        {
+            "telemetry.", "tracking.", "beacon.", "adserver.", "analytics."
         };
 
         private static readonly Dictionary<string, string> KnownCnameCloaks = new(StringComparer.OrdinalIgnoreCase)
@@ -45,6 +50,40 @@ namespace AegisHorizon.Services
             "ns","di","fo","ho","pe","ec","pr","no","ct","us","ac","ot","il","tr","ly","nc","et","ut",
             "ss","so","rs","un","lo","wa","ge","ie","wh","ee","wi","em","ad","ol","rt","po","we","na"
         };
+
+        private static bool IsLocalPrivateOrLoopback(string host)
+        {
+            if (host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                host.Equals("::1", StringComparison.OrdinalIgnoreCase) ||
+                host.StartsWith("fe80:", StringComparison.OrdinalIgnoreCase) ||
+                host.StartsWith("192.168.", StringComparison.Ordinal) ||
+                host.StartsWith("10.", StringComparison.Ordinal) ||
+                host.StartsWith("127.", StringComparison.Ordinal) ||
+                host.StartsWith("169.254.", StringComparison.Ordinal))
+            {
+                return true;
+            }
+            if (host.StartsWith("172.", StringComparison.Ordinal))
+            {
+                var octets = host.Split('.');
+                if (octets.Length >= 2 && int.TryParse(octets[1], out int second) && second >= 16 && second <= 31)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool MatchesTracker(string domain)
+        {
+            if (TrackerDomains.Any(p => domain.Equals(p, StringComparison.OrdinalIgnoreCase) ||
+                                        domain.EndsWith("." + p, StringComparison.OrdinalIgnoreCase)))
+            {
+                return true;
+            }
+            return TrackerLabelPrefixes.Any(p => domain.StartsWith(p, StringComparison.OrdinalIgnoreCase) ||
+                                                 domain.Contains("." + p, StringComparison.OrdinalIgnoreCase));
+        }
 
         public static double CalculateShannonEntropy(string input)
         {
@@ -68,8 +107,11 @@ namespace AegisHorizon.Services
         public static DnsInspectResult Analyze(string rawDomain)
         {
             var sw = Stopwatch.StartNew();
-            string domain = (rawDomain ?? "").Trim().ToLowerInvariant()
-                .Replace("https://", "").Replace("http://", "").Split('/')[0].Split(':')[0].Trim('.');
+            string cleaned = (rawDomain ?? "").Trim().ToLowerInvariant()
+                .Replace("https://", "").Replace("http://", "").Split('/')[0];
+            string domain = cleaned.Count(c => c == ':') >= 2
+                ? cleaned.Trim('[', ']', '.')
+                : cleaned.Split(':')[0].Trim('.');
 
             var parts = domain.Split('.', StringSplitOptions.RemoveEmptyEntries);
             string label = parts.Length <= 1
@@ -96,17 +138,18 @@ namespace AegisHorizon.Services
 
             string verdict;
             string rationale;
-            if (Whitelist.Any(w => domain.Equals(w, StringComparison.OrdinalIgnoreCase) || domain.EndsWith("." + w, StringComparison.OrdinalIgnoreCase)))
+            if (IsLocalPrivateOrLoopback(domain) ||
+                Whitelist.Any(w => domain.Equals(w, StringComparison.OrdinalIgnoreCase) || domain.EndsWith("." + w, StringComparison.OrdinalIgnoreCase)))
             {
                 verdict = "Whitelisted (Zero-Breakage)";
-                rationale = "Geschützte lokale/OS-Domain -> Split-LAN / DoH.";
+                rationale = "Geschützte lokale/RFC1918-/OS-Domain -> Split-LAN / DoH.";
             }
             else if (KnownCnameCloaks.TryGetValue(domain, out string? cloakTarget))
             {
                 verdict = "CNAME-Cloak -> 0.0.0.0";
                 rationale = $"CNAME-Cloaking erkannt (zeigt auf {cloakTarget}) -> lokal versenkt.";
             }
-            else if (TrackerPatterns.Any(p => domain.Contains(p, StringComparison.OrdinalIgnoreCase)))
+            else if (MatchesTracker(domain))
             {
                 verdict = "Tracker -> 0.0.0.0";
                 rationale = "Bekannte Telemetrie-/Tracker-Signatur -> lokal blockiert.";
@@ -123,7 +166,7 @@ namespace AegisHorizon.Services
             }
 
             sw.Stop();
-            double ms = Math.Max(0.15, Math.Round(sw.Elapsed.TotalMilliseconds, 2));
+            double ms = Math.Max(0.01, Math.Round(sw.Elapsed.TotalMilliseconds, 2));
 
             return new DnsInspectResult
             {

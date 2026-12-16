@@ -20,17 +20,16 @@ Evidenzbasierte System- & Netzwerk-Suite für Windows 10/11 ohne Telemetrie: BSI
 - **WireGuard® & WFP Kill-Switch:** Split-LAN RFC1918 exceptions, IPv6 leak guard, CIS network hardening (LLMNR/NetBIOS/WPAD disabled), and § 202a–c StGB-compliant local diagnostics.
 - **UnifiedRecoveryCoordinator:** Transactional history, single undo, 1-click full rollback, `recovery_snapshot.json`, and guaranteed uninstaller DNS reset.
 
-### Installation (Windows 10 / 11 x64)
-- **100 % Native WPF (0 % Browser / 0 % WebView2):** Download `AegisHorizon_v1.0.0_NativeWPF_x64.exe` and run directly.
-- **Command Center Portable:** Download `AegisHorizon_v1.0.0_Portable_x64.exe` (no installation required).
-- **Windows Installer:** Download `AegisHorizon_v1.0.0_Setup_x64.exe` (DE/EN, silent: `/VERYSILENT /NORESTART`).
+### Installation & Distribution (Windows 10 / 11 x64)
+- **Windows Installer (GitHub Release):** Download `AegisHorizon_v1.0.0_Setup_x64.exe` (DE/EN, silent: `/VERYSILENT /NORESTART`).
+- **Microsoft Store:** Official signed end-user distribution channel (`AegisHorizon — System & Network Suite`).
+- **Copy-Protection Policy:** Portable & Native single-file binaries are intentionally excluded from public GitHub releases (`publish_github.ps1` hard blocklist).
 
 ### Verification (SHA-256 & SBOM)
 ```powershell
-Get-FileHash .\AegisHorizon_v1.0.0_NativeWPF_x64.exe -Algorithm SHA256
-Get-FileHash .\AegisHorizon_v1.0.0_Portable_x64.exe -Algorithm SHA256
 Get-FileHash .\AegisHorizon_v1.0.0_Setup_x64.exe -Algorithm SHA256
 ```
 Compare strictly against `SHA256SUMS.txt`. CycloneDX (`sbom.cdx.json`) and SPDX (`sbom.spdx.json`) SBOMs are attached. Zero UPX packing.
 
+- **License:** Proprietary — All Rights Reserved (`LICENSE`) · Third-Party OSS Notices: `legal/THIRD_PARTY_NOTICES.md`
 - **Publisher:** Tiktakticus ([`@chrisbinda99-a11y`](https://github.com/chrisbinda99-a11y)) · **See also:** [`Win11_NetMax_WireGuard_Pro`](https://github.com/chrisbinda99-a11y/Win11_NetMax_WireGuard_Pro)

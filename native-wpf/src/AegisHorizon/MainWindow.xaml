@@ -38,7 +38,7 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="—" ToolTip="Minimieren" Style="{StaticResource TitleBarButtonStyle}" Click="BtnMinimize_Click"/>
                     <Button Content="▢" ToolTip="Maximieren / Wiederherstellen" Style="{StaticResource TitleBarButtonStyle}" Click="BtnMaximize_Click"/>
-                    <Button Content="✕" ToolTip="Ins Tasksymbol minimieren" Style="{StaticResource TitleBarButtonStyle}" Click="BtnCloseToTray_Click"/>
+                    <Button Content="✕" ToolTip="Minimiert in der Taskleiste weiterlaufen" Style="{StaticResource TitleBarButtonStyle}" Click="BtnCloseToTray_Click"/>
                 </StackPanel>
             </Grid>
 
@@ -235,7 +235,7 @@
                     <ScrollViewer x:Name="ViewDns" Grid.Row="0" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="24">
                         <StackPanel>
                             <TextBlock Text="Event Horizon AI DNS-Inspektor (100 % Lokal)" FontSize="22" FontWeight="Bold"/>
-                            <TextBlock Text="Berechnet Shannon-Entropie H(X), Bigramm-Anomalie, CNAME-Cloaking und Zero-Breakage-Whitelist direkt im Speicher (< 2 ms, null Cloud-Upload)."
+                            <TextBlock Text="Berechnet Shannon-Entropie H(X), Bigramm-Anomalie, CNAME-Cloaking und Zero-Breakage-Whitelist direkt im Speicher (&lt; 2 ms, null Cloud-Upload)."
                                        TextWrapping="Wrap" FontSize="12.5" Foreground="#94A3B8" Margin="0,4,0,16"/>
 
                             <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
@@ -343,7 +343,7 @@
                                 <TextBlock TextWrapping="Wrap" FontSize="12.5" LineHeight="20" Foreground="#CBD5E1">
                                     <Run FontWeight="Bold" Foreground="#38BDF8" Text="1. 100 % Native Desktop-App (0 % Browser / 0 % WebView2)"/>
                                     <LineBreak/>
-                                    Diese Variante läuft vollständig nativ unter Windows (.NET 8 WPF) ohne WebView2, ohne Electron und ohne lokalen Webserver. Ein Klick auf „✕“ legt AegisHorizon ins Windows-Tasksymbol neben der Uhr ab. Per Rechtsklick auf das Tasksymbol lässt sich das Programm jederzeit steuern oder komplett beenden.
+                                    Diese Variante läuft vollständig nativ unter Windows (.NET 8 WPF) ohne WebView2, ohne Electron und ohne lokalen Webserver. Ein Klick auf „✕“ minimiert AegisHorizon in die Windows-Taskleiste, wo es im Hintergrund weiterläuft. Per Klick auf das Taskleisten-Symbol lässt es sich sofort wieder öffnen, über „Komplett beenden“ oder Rechtsklick auf das Tasksymbol vollständig schließen.
                                     <LineBreak/><LineBreak/>
                                     <Run FontWeight="Bold" Foreground="#10B981" Text="2. Datenschutz (DSGVO / TDDDG / EU AI Act – Null-Telemetrie)"/>
                                     <LineBreak/>

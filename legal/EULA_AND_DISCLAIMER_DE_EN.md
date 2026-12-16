@@ -1,15 +1,15 @@
 # Endbenutzer-Lizenzvereinbarung & Haftungsausschluss / EULA & Disclaimer (DE / EN)
 
 **Produkt:** AegisHorizon — Ultimate System & Network Suite (v1.0.0)  
-**Lizenz:** MIT License (`LICENSE`)  
+**Lizenz:** Proprietary License — All Rights Reserved (`LICENSE`) · Drittanbieter-Komponenten siehe `legal/THIRD_PARTY_NOTICES.md`  
 **Publisher / Kontakt:** Tiktakticus (GitHub: [@chrisbinda99-a11y](https://github.com/chrisbinda99-a11y/AegisHorizon)) · `chrisbinda99-a11y@users.noreply.github.com` · Issues: `https://github.com/chrisbinda99-a11y/AegisHorizon/issues`
 
 ---
 
 ## Deutsch (DE)
 
-### 1. Lizenzumfang
-Diese Software wird unter den Bedingungen der MIT-Lizenz bereitgestellt. Du darfst sie kostenlos nutzen, kopieren, modifizieren und weitergeben, sofern der Urheberrechts- und Lizenzhinweis erhalten bleibt.
+### 1. Proprietäre Lizenz & Urheberrecht (All Rights Reserved)
+Diese Software ist urheberrechtlich geschützt (**Proprietary License — All Rights Reserved**, siehe `LICENSE`). Autorisierte Endnutzer, die eine offizielle Ausgabe über den Microsoft Store oder den offiziellen Setup-Installer beziehen, erhalten ein einfaches, nicht übertragbares, widerrufliches Nutzungsrecht zur lokalen Installation und Nutzung auf eigenen Windows-Geräten. **Untersagt sind** ohne vorherige schriftliche Zustimmung des Rechteinhabers insbesondere jede unbefugte Vervielfältigung, Weiterverbreitung, das Re-Hosting von Binärdateien (insbesondere Portable-Builds), Weiterverkauf sowie Reverse Engineering außerhalb der zwingenden gesetzlichen Schranken (§ 69e UrhG). Die Lizenzen eingebundener Open-Source-Bibliotheken Dritter bleiben hiervon unberührt und sind vollständig in `legal/THIRD_PARTY_NOTICES.md` dokumentiert.
 
 ### 2. Bestimmungsgemäße, rein defensive Nutzung (§ 202a–c StGB)
 AegisHorizon ist ausschließlich für die **lokale, defensive Absicherung, Wartung und Netzwerkdiagnose eigener Systeme und eigener lokaler Netzwerke (RFC1918)** bestimmt. Jegliche Nutzung gegen fremde Rechner, fremde Netzwerke oder ohne ausdrückliche Berechtigung des Systeminhabers ist strengstens untersagt. Die Software enthält keinerlei offensive Scan-, Exploit- oder MITM-Funktionen.
@@ -24,8 +24,8 @@ Die Software wird „wie besehen“ („AS IS“) ohne ausdrückliche oder still
 
 ## English (EN)
 
-### 1. License Grant
-This software is licensed under the MIT License. You may use, copy, modify, and redistribute it free of charge provided the copyright and license notice remain intact.
+### 1. Proprietary License Grant (All Rights Reserved)
+This software is protected by copyright under a **Proprietary License — All Rights Reserved** (see `LICENSE`). Authorized end users obtaining an official distribution via the Microsoft Store or official Setup installer receive a limited, non-exclusive, non-transferable, revocable license to install and use the software on their own Windows devices. Unauthorized copying, redistribution, re-hosting of binaries (including Portable builds), resale, sublicensing, or reverse engineering beyond mandatory statutory exceptions (§ 69e UrhG) is strictly prohibited without prior written consent from the copyright holder. Third-party open-source library licenses remain unaffected and are listed in `legal/THIRD_PARTY_NOTICES.md`.
 
 ### 2. Strictly Local & Defensive Use (§ 202a–c German Criminal Code / StGB)
 AegisHorizon is strictly designed for **local defensive hardening, maintenance, and network diagnostics of your own devices and local home/authorized networks**. Unauthorized use against third-party systems or networks is strictly prohibited. The suite contains zero offensive exploitation or HTTPS MITM functionality.

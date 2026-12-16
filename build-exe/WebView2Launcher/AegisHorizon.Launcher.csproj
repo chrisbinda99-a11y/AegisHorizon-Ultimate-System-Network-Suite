@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>AegisHorizon</AssemblyName>
@@ -13,11 +14,17 @@
     <Company>Tiktakticus</Company>
     <Authors>Tiktakticus (chrisbinda99-a11y)</Authors>
     <FileDescription>AegisHorizon: Zero-telemetry Windows privacy, PC Doctor, browser policy &amp; local AI DNS blackhole command suite</FileDescription>
-    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon Open Science Project (MIT)</Copyright>
+    <Copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y). All Rights Reserved.</Copyright>
     <Version>1.0.0</Version>
     <FileVersion>1.0.0.0</FileVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Deterministic>true</Deterministic>
+    <AegisBuildChannel Condition="'$(AegisBuildChannel)' == ''">public</AegisBuildChannel>
+    <DefineConstants Condition="'$(AegisBuildChannel)' == 'internal-dev'">$(DefineConstants);INTERNAL_DEV</DefineConstants>
+    <ContinuousIntegrationBuild Condition="'$(AegisBuildChannel)' != 'internal-dev'">true</ContinuousIntegrationBuild>
+    <PathMap Condition="'$(AegisBuildChannel)' != 'internal-dev'">$(MSBuildProjectDirectory)=/_/</PathMap>
+    <DebugType Condition="'$(AegisBuildChannel)' != 'internal-dev'">none</DebugType>
+    <DebugSymbols Condition="'$(AegisBuildChannel)' != 'internal-dev'">false</DebugSymbols>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>

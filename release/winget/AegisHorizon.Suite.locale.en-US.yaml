@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
 PackageIdentifier: AegisHorizon.Suite
 PackageVersion: 1.0.0
 PackageLocale: en-US
@@ -6,11 +7,11 @@ PublisherUrl: https://github.com/chrisbinda99-a11y
 PublisherSupportUrl: https://github.com/chrisbinda99-a11y/AegisHorizon/issues
 PackageName: AegisHorizon — Ultimate System & Network Suite
 PackageUrl: https://github.com/chrisbinda99-a11y/AegisHorizon
-License: MIT
+License: Proprietary (All Rights Reserved)
 LicenseUrl: https://github.com/chrisbinda99-a11y/AegisHorizon/blob/main/LICENSE
 ShortDescription: Zero-telemetry Windows suite: BSI/CIS privacy, PC Doctor (TRIM-only), browser policies (Tor untouched), WireGuard & local AI DNS blackhole with 1-click rollback
 Description: >-
-  AegisHorizon — Ultimate System & Network Suite is a 100% offline-first, zero-telemetry open-source command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons. Instead of harmful snake-oil tweaks such as registry cleaners, SSD defragmentation, or blindly disabling Windows Defender and Windows Update, AegisHorizon strictly follows BSI SiSyPHuS, CIS Microsoft Windows 11 Benchmark Level 1, Microsoft Learn, and NIST SP 800-88 Rev. 2 backed by an atomic transactional rollback kernel (UnifiedRecoveryCoordinator). Includes a 1-Click Scientific Overall Auto-Pilot with Live Preview, edition-aware privacy controls, S.M.A.R.T./NVMe & TRIM-only maintenance, DISM/SFC & WHQL audits, reversible Game Mode, official browser enterprise policies (leaving Tor Browser strictly untouched), WireGuard & WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole (< 2 ms Shannon entropy and N-gram DGA detection, CNAME-cloaking protection, Zero-Breakage whitelist).
+  AegisHorizon — Ultimate System & Network Suite is a 100% offline-first, zero-telemetry proprietary command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons. Instead of harmful snake-oil tweaks such as registry cleaners, SSD defragmentation, or blindly disabling Windows Defender and Windows Update, AegisHorizon strictly follows BSI SiSyPHuS, CIS Microsoft Windows 11 Benchmark Level 1, Microsoft Learn, and NIST SP 800-88 Rev. 2 backed by an atomic transactional rollback kernel (UnifiedRecoveryCoordinator). Includes a 1-Click Scientific Overall Auto-Pilot with Live Preview, edition-aware privacy controls, S.M.A.R.T./NVMe & TRIM-only maintenance, DISM/SFC & WHQL audits, reversible Game Mode, official browser enterprise policies (leaving Tor Browser strictly untouched), WireGuard & WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole (< 2 ms Shannon entropy and N-gram DGA detection, CNAME-cloaking protection, Zero-Breakage whitelist).
 Tags:
   - privacy
   - security

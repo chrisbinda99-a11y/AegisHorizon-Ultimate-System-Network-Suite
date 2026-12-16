@@ -1,21 +1,40 @@
-MIT License
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) – AegisHorizon / AegisCare Open Science Project
+Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y) — AegisHorizon Ultimate System & Network Suite.
+All Rights Reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. OWNERSHIP & PROPRIETARY RIGHTS
+   AegisHorizon — Ultimate System & Network Suite, including all compiled binaries,
+   installers, source code, build pipelines, documentation, visual assets, and
+   accompanying files (collectively, the "Software"), is the exclusive proprietary
+   intellectual property of Tiktakticus (chrisbinda99-a11y).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. PERMITTED PERSONAL & LOCAL DEFENSIVE USE
+   Subject to the End-User License Agreement (legal/EULA_AND_DISCLAIMER_DE_EN.md),
+   authorized end users who obtain an official release through the Microsoft Store
+   or an official signed setup installer are granted a limited, non-exclusive,
+   non-transferable, revocable license to install and run the Software solely for
+   local defensive protection, maintenance, and diagnostics on their own Windows
+   devices and authorized local networks.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. STRICT RESTRICTIONS (ANTI-COPY & NO UNAUTHORIZED REDISTRIBUTION)
+   Without prior written permission from the copyright holder, you may NOT:
+   - copy, reproduce, redistribute, re-host, mirror, sublicense, rent, lease,
+     or sell the Software or any Portable/Setup/Native binaries thereof;
+   - decompile, reverse engineer, disassemble, or attempt to derive source code
+     or internal publishing workflows from compiled Public releases, except to
+     the mandatory extent permitted by applicable law (§ 69e UrhG);
+   - remove, obscure, or alter any proprietary copyright, trademark, or license
+     notices contained in the Software.
+
+4. THIRD-PARTY OPEN-SOURCE COMPONENTS
+   This Software incorporates third-party open-source libraries under their own
+   respective licenses (e.g., MIT, ISC, BSD). All required copyright notices and
+   license texts for third-party components are preserved in full in:
+   legal/THIRD_PARTY_NOTICES.md
+
+5. DISCLAIMER OF WARRANTY & LIABILITY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. SEE
+   legal/EULA_AND_DISCLAIMER_DE_EN.md FOR FULL GERMAN & ENGLISH TERMS.

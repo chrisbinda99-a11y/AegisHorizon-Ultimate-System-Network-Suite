@@ -17,13 +17,16 @@ LicenseFile=..\LICENSE
 OutputDir=..\dist
 OutputBaseFilename=AegisHorizon_v{#MyAppVersion}_Setup_x64
 SetupIconFile=aegishorizon.ico
-Compression=lzma2/ultra64
+Compression=lzma2/max
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+CloseApplications=yes
+RestartApplications=no
 WizardStyle=modern
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
+UninstallDisplayName=AegisHorizon — Ultimate System & Network Suite
 UninstallDisplayIcon={app}\AegisHorizon.exe
 
 [Languages]
@@ -37,8 +40,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\dist\AegisHorizon_v{#MyAppVersion}_Portable_x64.exe"; DestDir: "{app}"; DestName: "AegisHorizon.exe"; Flags: ignoreversion
 Source: "..\docs\MANUAL_DE.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\docs\MANUAL_EN.md"; DestDir: "{app}\docs"; Flags: ignoreversion
-Source: "..\legal\*"; DestDir: "{app}\legal"; Flags: ignoreversion recursesubdirs
-Source: "..\rules\*"; DestDir: "{app}\rules"; Flags: ignoreversion recursesubdirs
+Source: "..\legal\*"; DestDir: "{app}\legal"; Excludes: "*.map,*.pdb,*.log,.env*"; Flags: ignoreversion recursesubdirs
+Source: "..\rules\*"; DestDir: "{app}\rules"; Excludes: "*.map,*.pdb,*.log,.env*"; Flags: ignoreversion recursesubdirs
 
 [Icons]
 Name: "{group}\AegisHorizon"; Filename: "{app}\AegisHorizon.exe"
@@ -49,5 +52,13 @@ Name: "{autodesktop}\AegisHorizon"; Filename: "{app}\AegisHorizon.exe"; Tasks: d
 Filename: "{app}\AegisHorizon.exe"; Description: "{cm:LaunchProgram,AegisHorizon}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
-; Guaranteed DNS & network reset rollback on uninstall so Windows never loses connectivity
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }} | ForEach-Object {{ Set-DnsClientServerAddress -InterfaceIndex $_.InterfaceIndex -ResetServerAddresses -ErrorAction SilentlyContinue }}; ipconfig /flushdns | Out-Null"""; Flags: runhidden; RunOnceId: "AegisHorizonDnsRollback"
+; Guaranteed DNS, network & autostart reset rollback on uninstall so Windows never loses connectivity or keeps leftover Run keys
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Command ""Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'AegisHorizonNative' -ErrorAction SilentlyContinue; Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }} | ForEach-Object {{ Set-DnsClientServerAddress -InterfaceIndex $_.InterfaceIndex -ResetServerAddresses -ErrorAction SilentlyContinue }}; ipconfig /flushdns | Out-Null"""; Flags: runhidden; RunOnceId: "AegisHorizonDnsRollback"
+
+[UninstallDelete]
+; Remove extracted WebView2 UI cache, crash logs, backups and residual app directories cleanly
+Type: filesandordirs; Name: "{localappdata}\AegisHorizon"
+Type: filesandordirs; Name: "{app}\docs"
+Type: filesandordirs; Name: "{app}\legal"
+Type: filesandordirs; Name: "{app}\rules"
+Type: dirifempty; Name: "{app}"

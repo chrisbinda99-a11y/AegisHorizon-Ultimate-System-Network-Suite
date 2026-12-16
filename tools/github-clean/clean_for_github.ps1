@@ -64,10 +64,10 @@ foreach ($file in $Files) {
   }
 }
 
-if ($Findings.Count -eq 0) {
+if (@($Findings).Count -eq 0) {
   Write-Host "[PASS] Zero secrets, private keys, or personal user paths detected." -ForegroundColor Green
 } else {
-  Write-Host "[WARN] Detected $($Findings.Count) item(s) requiring attention:" -ForegroundColor Yellow
+  Write-Host "[WARN] Detected $(@($Findings).Count) item(s) requiring attention:" -ForegroundColor Yellow
   $Findings | Format-Table -AutoSize
 }
 

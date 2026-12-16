@@ -10,7 +10,8 @@ export type NavSection =
   | 'dns'
   | 'network'
   | 'recovery'
-  | 'fusion';
+  | 'fusion'
+  | 'release';
 
 export interface PrivacyRule {
   id: string;

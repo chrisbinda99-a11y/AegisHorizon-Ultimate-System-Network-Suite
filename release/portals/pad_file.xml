@@ -17,15 +17,21 @@
     <Program_Name>AegisHorizon — Ultimate System &amp; Network Suite</Program_Name>
     <Program_Version>1.0.0</Program_Version>
     <Program_Release_Month>12</Program_Release_Month>
-    <Program_Release_Day>15</Program_Release_Day>
+    <Program_Release_Day>16</Program_Release_Day>
     <Program_Release_Year>2026</Program_Release_Year>
     <Program_Cost_Dollars>0.00</Program_Cost_Dollars>
-    <Program_Type>Freeware / Open Source (MIT)</Program_Type>
+    <Program_Type>Commercial / Proprietary (All Rights Reserved)</Program_Type>
     <Program_OS_Support>Win10 x64, Win11 x64</Program_OS_Support>
+    <Program_Target_Platform>Windows 10/11 (64-bit x64)</Program_Target_Platform>
     <Program_Language>German, English</Program_Language>
-    <Program_System_Requirements>Windows 10 (21H2+) or Windows 11 x64, WebView2 Runtime, 256 MB RAM</Program_System_Requirements>
+    <Program_System_Requirements>Windows 10 (21H2+) or Windows 11 x64, WebView2 Runtime (or Native WPF EXE), 256 MB RAM</Program_System_Requirements>
     <Program_Category_Class>Security &amp; Privacy::Privacy Tools</Program_Category_Class>
     <Program_Install_Support>Install and Uninstall (Guaranteed Rollback)</Program_Install_Support>
+    <File_Info>
+      <File_Size_Bytes>68157440</File_Size_Bytes>
+      <File_Size_K>66560</File_Size_K>
+      <File_Size_MB>65.00</File_Size_MB>
+    </File_Info>
     <Affiliates_No_Adware>Y</Affiliates_No_Adware>
     <Affiliates_No_Spyware>Y</Affiliates_No_Spyware>
     <Affiliates_No_Bundled_Software>Y</Affiliates_No_Bundled_Software>
@@ -38,7 +44,7 @@
       <Char_Desc_80>Evidence-based Windows privacy, PC Doctor, browser policy &amp; AI DNS blackhole app</Char_Desc_80>
       <Char_Desc_250>Zero-telemetry Windows 10/11 suite combining BSI/CIS privacy, scientific PC Doctor (TRIM-only SSDs, DISM/SFC, NIST 800-88), official browser enterprise policies (Tor untouched), WireGuard/WFP kill-switch &amp; 100% local AI DNS blackhole with rollback.</Char_Desc_250>
       <Char_Desc_450>AegisHorizon unifies Windows privacy (BSI SiSyPHuS &amp; CIS Level 1), scientific PC maintenance (S.M.A.R.T., TRIM-only SSDs, DISM/SFC, WHQL, Game Mode, NIST SP 800-88 Rev. 2), official browser enterprise policies for Chrome/Edge/Firefox/Brave (Tor strictly untouched), WireGuard coordination, WFP kill-switch, and the 100% local Event Horizon AI DNS Blackhole (Shannon entropy under 2 ms) under one unified atomic 1-click rollback kernel.</Char_Desc_450>
-      <Char_Desc_2000>AegisHorizon — Ultimate System &amp; Network Suite is a 100% offline-first, zero-telemetry open-source command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons. Instead of harmful snake-oil tweaks such as registry cleaners, SSD defragmentation, or blindly disabling Windows Defender and Windows Update, AegisHorizon strictly follows BSI SiSyPHuS, CIS Microsoft Windows 11 Benchmark Level 1, Microsoft Learn, and NIST SP 800-88 Rev. 2 backed by an atomic transactional rollback kernel (UnifiedRecoveryCoordinator). Key capabilities include a 1-Click Scientific Overall Auto-Pilot with Live Preview and Transparency Inspector, edition-aware privacy controls for Windows 11 Home/Pro/Enterprise with Drift Guard, S.M.A.R.T./NVMe and TRIM-only SSD maintenance, DISM/SFC and WHQL audits, reversible Game &amp; Focus Mode, NIST SP 800-88 Rev. 2 sanitization guidance, official Browser Enterprise Policies for Chrome/Edge/Firefox/Brave/Vivaldi/Opera while keeping Tor Browser strictly untouched, WireGuard and WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole performing sub-2ms Shannon entropy and N-gram DGA classification with CNAME-cloaking filtering and Zero-Breakage whitelisting.</Char_Desc_2000>
+      <Char_Desc_2000>AegisHorizon — Ultimate System &amp; Network Suite is a 100% offline-first, zero-telemetry proprietary command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy, scientific PC maintenance, browser enterprise hardening, and defensive network security without port conflicts or redundant background daemons. Instead of harmful snake-oil tweaks such as registry cleaners, SSD defragmentation, or blindly disabling Windows Defender and Windows Update, AegisHorizon strictly follows BSI SiSyPHuS, CIS Microsoft Windows 11 Benchmark Level 1, Microsoft Learn, and NIST SP 800-88 Rev. 2 backed by an atomic transactional rollback kernel (UnifiedRecoveryCoordinator). Key capabilities include a 1-Click Scientific Overall Auto-Pilot with Live Preview and Transparency Inspector, edition-aware privacy controls for Windows 11 Home/Pro/Enterprise with Drift Guard, S.M.A.R.T./NVMe and TRIM-only SSD maintenance, DISM/SFC and WHQL audits, reversible Game &amp; Focus Mode, NIST SP 800-88 Rev. 2 sanitization guidance, official Browser Enterprise Policies for Chrome/Edge/Firefox/Brave/Vivaldi/Opera while keeping Tor Browser strictly untouched, WireGuard and WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole performing sub-2ms Shannon entropy and N-gram DGA classification with CNAME-cloaking filtering and Zero-Breakage whitelisting.</Char_Desc_2000>
     </English>
     <German>
       <Keywords>windows datenschutz, pc doktor, dns blackhole, wireguard, browser härtung, bsi sisyphus, cis benchmark, null telemetrie</Keywords>
@@ -46,7 +52,7 @@
       <Char_Desc_80>Evidenzbasierte Windows-Privacy-, PC-Doktor-, Browser- &amp; KI-DNS-Blackhole-Suite.</Char_Desc_80>
       <Char_Desc_250>Null-Telemetrie Windows-10/11-Suite: BSI/CIS Datenschutz, wissenschaftlicher PC-Doktor (nur SSD-TRIM, DISM/SFC, NIST 800-88), offizielle Browser-Policies (Tor unverändert), WireGuard/WFP-Kill-Switch &amp; lokales KI-DNS-Blackhole mit 1-Klick-Rollback.</Char_Desc_250>
       <Char_Desc_450>AegisHorizon vereint Windows-Datenschutz (BSI SiSyPHuS &amp; CIS Level 1), wissenschaftliche PC-Wartung (S.M.A.R.T., nur SSD-TRIM, DISM/SFC, WHQL, Game-Modus, NIST SP 800-88 Rev. 2), offizielle Browser-Enterprise-Policies für Chrome/Edge/Firefox/Brave (Tor bleibt unverändert), WireGuard-Koordination, WFP-Kill-Switch und das 100 % lokale Event Horizon AI DNS-Blackhole (Shannon-Entropie unter 2 ms) unter einem gemeinsamen 1-Klick-Rollback-Kern.</Char_Desc_450>
-      <Char_Desc_2000>AegisHorizon — Ultimate System &amp; Network Suite ist eine 100 % offline-fähige, telemetriefreie Open-Source-Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer einheitlichen Oberfläche vereint. Statt riskanter Registry-Cleaner, SSD-Defragmentierung oder blindem Abschalten von Windows Defender und Windows Update folgt AegisHorizon BSI SiSyPHuS, CIS Benchmark Level 1, Microsoft Learn und NIST SP 800-88 Rev. 2 mit einem zentralen Transaktions- und Rollback-Kern (UnifiedRecoveryCoordinator). Enthält den 1-Klick-Auto-Pilot mit Live-Vorschau und Transparenz-Inspektor, editionsbewussten Datenschutz für Windows 11 Home/Pro/Enterprise inkl. Drift-Schutz, S.M.A.R.T./NVMe-Diagnose, ausschließlich TRIM auf SSDs, DISM/SFC- und WHQL-Prüfung, reversiblen Game- &amp; Fokus-Modus, NIST SP 800-88 Rev. 2 Löschberatung, update-sichere Browser-Enterprise-Policies für Chrome, Edge, Firefox, Brave, Vivaldi und Opera (Tor Browser bleibt strikt unverändert), WireGuard- &amp; WFP-Kill-Switch-Koordination mit Split-LAN-Ausnahme sowie das 100 % lokale Event Horizon AI DNS-Blackhole mit Shannon-Entropie- und N-Gramm-DGA-Analyse unter 2 ms, CNAME-Cloaking-Filter und Zero-Breakage-Whitelist.</Char_Desc_2000>
+      <Char_Desc_2000>AegisHorizon — Ultimate System &amp; Network Suite ist eine 100 % offline-fähige, telemetriefreie proprietäre Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer einheitlichen Oberfläche vereint. Statt riskanter Registry-Cleaner, SSD-Defragmentierung oder blindem Abschalten von Windows Defender und Windows Update folgt AegisHorizon BSI SiSyPHuS, CIS Benchmark Level 1, Microsoft Learn und NIST SP 800-88 Rev. 2 mit einem zentralen Transaktions- und Rollback-Kern (UnifiedRecoveryCoordinator). Enthält den 1-Klick-Auto-Pilot mit Live-Vorschau und Transparenz-Inspektor, editionsbewussten Datenschutz für Windows 11 Home/Pro/Enterprise inkl. Drift-Schutz, S.M.A.R.T./NVMe-Diagnose, ausschließlich TRIM auf SSDs, DISM/SFC- und WHQL-Prüfung, reversiblen Game- &amp; Fokus-Modus, NIST SP 800-88 Rev. 2 Löschberatung, update-sichere Browser-Enterprise-Policies für Chrome, Edge, Firefox, Brave, Vivaldi und Opera (Tor Browser bleibt strikt unverändert), WireGuard- &amp; WFP-Kill-Switch-Koordination mit Split-LAN-Ausnahme sowie das 100 % lokale Event Horizon AI DNS-Blackhole mit Shannon-Entropie- und N-Gramm-DGA-Analyse unter 2 ms, CNAME-Cloaking-Filter und Zero-Breakage-Whitelist.</Char_Desc_2000>
     </German>
   </Program_Descriptions>
   <Web_Info>
@@ -56,7 +62,7 @@
     </Application_URLs>
     <Download_URLs>
       <Primary_Download_URL>https://github.com/chrisbinda99-a11y/AegisHorizon/releases/download/v1.0.0/AegisHorizon_v1.0.0_Setup_x64.exe</Primary_Download_URL>
-      <Secondary_Download_URL>https://github.com/chrisbinda99-a11y/AegisHorizon/releases/download/v1.0.0/AegisHorizon_v1.0.0_Portable_x64.exe</Secondary_Download_URL>
+      <Secondary_Download_URL>https://apps.microsoft.com/search?query=AegisHorizon</Secondary_Download_URL>
     </Download_URLs>
   </Web_Info>
 </XML_DIZ_INFO>

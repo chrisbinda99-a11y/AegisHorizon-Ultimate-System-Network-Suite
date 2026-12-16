@@ -1,6 +1,6 @@
 import type { DnsAnalysisResult, DnsVerdict, WhitelistEntry } from './types';
 
-const KNOWN_TRACKER_PATTERNS = [
+const KNOWN_TRACKER_DOMAINS = [
   'doubleclick.net',
   'googlesyndication.com',
   'google-analytics.com',
@@ -10,6 +10,9 @@ const KNOWN_TRACKER_PATTERNS = [
   'pixel.facebook.com',
   'metrics.icloud.com',
   'adservice.google.com',
+];
+
+const KNOWN_TRACKER_LABEL_PREFIXES = [
   'tracking.',
   'telemetry.',
   'beacon.',
@@ -24,7 +27,7 @@ const KNOWN_CNAME_CLOAKS: Record<string, string> = {
   'c.retail-cloud.example': 'track.adobedtm.com',
 };
 
-const COMMON_ENGLISH_BIGRAMS = new Set([
+const COMMON_NATURAL_BIGRAMS = new Set([
   'th', 'he', 'in', 'er', 'an', 're', 'on', 'at', 'en', 'nd',
   'ti', 'es', 'or', 'te', 'of', 'ed', 'is', 'it', 'al', 'ar',
   'st', 'to', 'nt', 'ng', 'se', 'ha', 'as', 'ou', 'io', 'le',
@@ -41,8 +44,65 @@ const COMMON_ENGLISH_BIGRAMS = new Set([
   'av', 'ag', 'if', 'ap', 'gr', 'od', 'bo', 'sp', 'rd', 'do',
   'uc', 'bu', 'ei', 'ov', 'by', 'rm', 'ep', 'tt', 'oc', 'fa',
   'ef', 'cu', 'rn', 'sc', 'gi', 'da', 'yo', 'cr', 'cl', 'du',
-  'ga', 'qu', 'ue', 'au', 'eu', 'ie', 'ch', 'ck', 'tz', 'sch',
+  'ga', 'qu', 'ue', 'au', 'eu', 'ck', 'tz', 'un', 'be', 'ig',
 ]);
+
+function normalizeHostInput(raw: string): string {
+  const trimmed = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/\/.*$/, '');
+
+  // Preserve IPv6 literals inside brackets or raw IPv6 addresses
+  if (trimmed.startsWith('[')) {
+    const closeIdx = trimmed.indexOf(']');
+    if (closeIdx > 1) {
+      return trimmed.slice(1, closeIdx);
+    }
+  }
+  const colonCount = (trimmed.match(/:/g) ?? []).length;
+  if (colonCount >= 2) {
+    return trimmed.replace(/^\.+|\.+$/g, '');
+  }
+
+  return trimmed.replace(/:\d+$/, '').replace(/^\.+|\.+$/g, '');
+}
+
+function isLocalPrivateIpOrLoopback(host: string): boolean {
+  if (
+    host === 'localhost' ||
+    host === '::1' ||
+    host.startsWith('fe80:') ||
+    host.startsWith('fc') && host.includes(':') ||
+    host.startsWith('fd') && host.includes(':') ||
+    host.startsWith('192.168.') ||
+    host.startsWith('10.') ||
+    host.startsWith('127.') ||
+    host.startsWith('169.254.')
+  ) {
+    return true;
+  }
+
+  // RFC 1918 172.16.0.0/12 (172.16.0.0 – 172.31.255.255)
+  const rfc172 = /^172\.(\d{1,3})\./.exec(host);
+  if (rfc172) {
+    const secondOctet = Number(rfc172[1]);
+    if (secondOctet >= 16 && secondOctet <= 31) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function matchesKnownTracker(domain: string): boolean {
+  if (KNOWN_TRACKER_DOMAINS.some((pat) => domain === pat || domain.endsWith(`.${pat}`))) {
+    return true;
+  }
+  return KNOWN_TRACKER_LABEL_PREFIXES.some(
+    (prefix) => domain.startsWith(prefix) || domain.includes(`.${prefix}`)
+  );
+}
 
 /**
  * Computes exact Shannon Entropy H(X) = -sum(p(x_i) * log2(p(x_i))) in bits per symbol.
@@ -69,14 +129,7 @@ export function calculateShannonEntropy(input: string): number {
  * Extracts the primary registrable or leftmost informative label for DGA inspection.
  */
 export function extractInspectableLabel(rawDomain: string): string {
-  const sanitized = rawDomain
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, '')
-    .replace(/\/.*$/, '')
-    .replace(/:\d+$/, '')
-    .replace(/^\.+|\.+$/g, '');
-
+  const sanitized = normalizeHostInput(rawDomain);
   const parts = sanitized.split('.').filter(Boolean);
   if (parts.length === 0) return '';
   if (parts.length === 1) return parts[0];
@@ -100,7 +153,7 @@ export function calculateNgramAnomaly(label: string): number {
   for (let i = 0; i < alphaOnly.length - 1; i++) {
     totalBigrams++;
     const bg = alphaOnly.slice(i, i + 2);
-    if (COMMON_ENGLISH_BIGRAMS.has(bg)) {
+    if (COMMON_NATURAL_BIGRAMS.has(bg)) {
       naturalMatches++;
     }
   }
@@ -115,27 +168,22 @@ export function calculateNgramAnomaly(label: string): number {
 }
 
 export function isWhitelistedDomain(domain: string, whitelist: WhitelistEntry[]): WhitelistEntry | null {
-  const clean = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const clean = normalizeHostInput(domain);
   if (!clean) return null;
 
-  // Local RFC1918 / loopback literals are always zero-breakage protected
-  if (
-    clean === 'localhost' ||
-    clean.startsWith('192.168.') ||
-    clean.startsWith('10.') ||
-    clean.startsWith('127.')
-  ) {
+  // Local RFC1918 / APIPA / IPv6 loopback & link-local literals are always zero-breakage protected
+  if (isLocalPrivateIpOrLoopback(clean)) {
     return {
       domain: clean,
       category: 'local_lan',
-      reasonDe: 'Lokale RFC1918-/Loopback-Adresse (Zero-Breakage)',
-      reasonEn: 'Local RFC1918 / loopback address (Zero-Breakage)',
+      reasonDe: 'Lokale RFC1918-/IPv6-/Loopback-Adresse (Zero-Breakage)',
+      reasonEn: 'Local RFC1918 / IPv6 / loopback address (Zero-Breakage)',
     };
   }
 
   for (const entry of whitelist) {
-    const w = entry.domain.toLowerCase();
-    if (clean === w || clean.endsWith(`.${w}`)) {
+    const w = normalizeHostInput(entry.domain);
+    if (w && (clean === w || clean.endsWith(`.${w}`))) {
       return entry;
     }
   }
@@ -152,13 +200,7 @@ export function analyzeDomainLocally(
 ): DnsAnalysisResult {
   const start = typeof performance !== 'undefined' ? performance.now() : 0;
 
-  const domain = rawInput
-    .trim()
-    .toLowerCase()
-    .replace(/^https?:\/\//, '')
-    .replace(/\/.*$/, '')
-    .replace(/:\d+$/, '');
-
+  const domain = normalizeHostInput(rawInput);
   const label = extractInspectableLabel(domain);
   const entropy = calculateShannonEntropy(label);
   const ngramScore = calculateNgramAnomaly(label);
@@ -167,9 +209,7 @@ export function analyzeDomainLocally(
 
   const matchedWhitelist = isWhitelistedDomain(domain, whitelist);
   const cnameTarget = KNOWN_CNAME_CLOAKS[domain];
-  const isKnownTracker = KNOWN_TRACKER_PATTERNS.some(
-    (pat) => domain === pat || domain.endsWith(`.${pat}`) || domain.includes(pat)
-  );
+  const isKnownTracker = matchesKnownTracker(domain);
 
   let verdict: DnsVerdict = 'allowed';
   let actionTarget = options.wireGuardActive
@@ -206,8 +246,8 @@ export function analyzeDomainLocally(
     reasonEn = `Local AI DGA detection: High Shannon entropy (${entropy.toFixed(2)} bits) + N-gram anomaly (${Math.round(ngramScore * 100)}%).`;
   }
 
-  const elapsed = typeof performance !== 'undefined' ? performance.now() - start : 0.42;
-  const latencyMs = Number(Math.max(0.18, Math.min(1.85, elapsed || 0.42)).toFixed(2));
+  const elapsed = typeof performance !== 'undefined' ? performance.now() - start : 0.05;
+  const latencyMs = Number(Math.max(0.01, elapsed).toFixed(2));
 
   return {
     id: `dns-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,

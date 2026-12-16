@@ -96,6 +96,11 @@ export function HelpLegalModal({ open, lang, onClose }: HelpLegalModalProps) {
                     ? 'Windows-Ausführung & Rollback: Exportiere im Tab „Rollback-Center“ oder „Fusions-Matrix“ fertige PowerShell-Apply- und 1-Klick-Rollback-Skripte. Vollständige Handbücher liegen unter docs/MANUAL_DE.md und docs/MANUAL_EN.md.'
                     : 'Windows Execution & Rollback: Export ready-to-audit PowerShell apply and 1-click rollback scripts from the Rollback Center or Fusion Matrix. Complete manuals reside in docs/MANUAL_DE.md and docs/MANUAL_EN.md.'}
                 </li>
+                <li>
+                  {isDe
+                    ? 'Hintergrundbetrieb in der Taskleiste: Beim Schließen (✕) läuft die Windows-App minimiert in der Taskleiste weiter. Zum vollständigen Beenden genügt ein Rechtsklick auf das Tasksymbol („AegisHorizon vollständig beenden“).'
+                    : 'Minimized Taskbar Mode: Closing (✕) the Windows desktop app keeps it running minimized in the taskbar. To exit completely, right-click the taskbar tray icon and choose "Exit AegisHorizon".'}
+                </li>
               </ol>
             </>
           )}
@@ -136,13 +141,13 @@ export function HelpLegalModal({ open, lang, onClose }: HelpLegalModalProps) {
             <>
               <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {isDe
-                  ? 'Lizenz (MIT), Haftungsausschluss & Defensive Nutzung (§ 202a–c StGB)'
-                  : 'License (MIT), Disclaimer & Defensive Use (§ 202a–c StGB)'}
+                  ? 'Proprietäre Lizenz (All Rights Reserved), Haftungsausschluss & § 202a–c StGB'
+                  : 'Proprietary License (All Rights Reserved), Disclaimer & § 202a–c StGB'}
               </h3>
               <p>
                 {isDe
-                  ? 'AegisHorizon steht unter der MIT-Lizenz. Die Software ist ausschließlich für den defensiven Schutz, die Wartung und die Diagnose eigener Systeme und eigener lokaler Netzwerke bestimmt. Eine Nutzung gegen fremde Systeme oder Netzwerke ohne ausdrückliche Befugnis ist unzulässig (§ 202a–c StGB).'
-                  : 'AegisHorizon is licensed under the MIT License. This software is strictly intended for defensive protection, maintenance, and diagnostics of your own systems and local networks. Unauthorized use against third-party systems is prohibited (§ 202a–c StGB).'}
+                  ? 'AegisHorizon ist urheberrechtlich geschützt (Proprietary License — All Rights Reserved, siehe LICENSE). Die Nutzung ist ausschließlich für den lokalen defensiven Schutz, die Wartung und Diagnose eigener Systeme gestattet. Unbefugtes Kopieren, Re-Hosting, Weiterverbreiten oder Weiterverkaufen ist untersagt. Eine Nutzung gegen fremde Systeme oder Netzwerke ohne ausdrückliche Befugnis ist verboten (§ 202a–c StGB).'
+                  : 'AegisHorizon is protected under a Proprietary License — All Rights Reserved (see LICENSE). Use is strictly permitted for local defensive protection, maintenance, and diagnostics of your own systems. Unauthorized copying, re-hosting, redistribution, or resale is prohibited. Unauthorized use against third-party systems is strictly forbidden (§ 202a–c StGB).'}
               </p>
               <p>
                 {isDe
@@ -166,15 +171,15 @@ export function HelpLegalModal({ open, lang, onClose }: HelpLegalModalProps) {
               </ul>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {isDe
-                  ? 'Markenhinweis: WireGuard® ist eine eingetragene Marke von Jason A. Donenfeld. Windows®, Microsoft Edge® und Defender sind Marken der Microsoft Corporation. Google Chrome®, Mozilla Firefox®, Brave® und Tor® sind Marken ihrer jeweiligen Inhaber. AegisHorizon (Tiktakticus / @chrisbinda99-a11y) ist ein unabhängiges Open-Source-Projekt ohne offizielle Partnerschaft.'
-                  : 'Trademarks: WireGuard® is a registered trademark of Jason A. Donenfeld. Windows®, Microsoft Edge®, and Defender are trademarks of Microsoft Corporation. Google Chrome®, Mozilla Firefox®, Brave®, and Tor® belong to their respective owners. AegisHorizon (Tiktakticus / @chrisbinda99-a11y) is an independent open-source project.'}
+                  ? 'Markenhinweis: WireGuard® ist eine eingetragene Marke von Jason A. Donenfeld. Windows®, Microsoft Edge® und Defender sind Marken der Microsoft Corporation. Google Chrome®, Mozilla Firefox®, Brave® und Tor® sind Marken ihrer jeweiligen Inhaber. AegisHorizon (Tiktakticus / @chrisbinda99-a11y) ist ein unabhängiges proprietäres Softwareprojekt ohne offizielle Partnerschaft.'
+                  : 'Trademarks: WireGuard® is a registered trademark of Jason A. Donenfeld. Windows®, Microsoft Edge®, and Defender are trademarks of Microsoft Corporation. Google Chrome®, Mozilla Firefox®, Brave®, and Tor® belong to their respective owners. AegisHorizon (Tiktakticus / @chrisbinda99-a11y) is an independent proprietary software project.'}
               </p>
             </>
           )}
         </div>
 
         <div className="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span>AegisHorizon v1.0.0 · Tiktakticus (@chrisbinda99-a11y) · MIT · Zero Telemetry</span>
+          <span>AegisHorizon v1.0.0 · Tiktakticus (@chrisbinda99-a11y) · Proprietary (All Rights Reserved) · Zero Telemetry</span>
           <button
             type="button"
             onClick={onClose}

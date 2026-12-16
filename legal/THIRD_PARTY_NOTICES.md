@@ -25,4 +25,4 @@
 - **WireGuard®** is a registered trademark of Jason A. Donenfeld.
 - **Windows®**, **Microsoft®**, **Microsoft Edge®**, **WebView2**, and **Windows Defender** are registered trademarks of Microsoft Corporation.
 - **Google Chrome®** is a trademark of Google LLC. **Mozilla Firefox®** is a trademark of Mozilla Foundation. **Brave®**, **Vivaldi®**, **Opera®**, and **Tor®** are trademarks of their respective owners.
-- No third-party logos are bundled. AegisHorizon is an independent open-source project and is not affiliated with or endorsed by any of the above trademark holders.
+- No third-party logos are bundled. AegisHorizon is an independent proprietary software project (see `LICENSE`) and is not affiliated with or endorsed by any of the above trademark holders.

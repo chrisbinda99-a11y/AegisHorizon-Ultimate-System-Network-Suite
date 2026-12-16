@@ -44,15 +44,22 @@ namespace AegisHorizon
             Loaded += async (_, _) => await RefreshHardwareSafeAsync();
             Log("AegisHorizon Native WPF gestartet (0 % Browser, echtes Windows-Tasksymbol aktiv).");
 
+            if (Application.Current != null)
+            {
+                Application.Current.SessionEnding += (_, _) => _forceExit = true;
+            }
+
             if (startMinimized)
             {
-                Hide();
-                _tray.ShowBalloon("AegisHorizon gestartet", "Läuft schlank im Tasksymbol neben der Uhr.");
+                ShowInTaskbar = true;
+                WindowState = WindowState.Minimized;
+                _tray.ShowBalloon("AegisHorizon gestartet", "Läuft minimiert in der Taskleiste weiter.");
             }
         }
 
         public void RestoreFromTray()
         {
+            ShowInTaskbar = true;
             Show();
             if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
             Activate();
@@ -66,11 +73,12 @@ namespace AegisHorizon
             if (!_forceExit)
             {
                 e.Cancel = true;
-                Hide();
+                ShowInTaskbar = true;
+                WindowState = WindowState.Minimized;
                 if (!_trayHintShown)
                 {
                     _trayHintShown = true;
-                    _tray.ShowBalloon("AegisHorizon im Tasksymbol", "Läuft im Info-Bereich weiter. Rechtsklick zum Beenden.");
+                    _tray.ShowBalloon("AegisHorizon läuft weiter", "Minimiert in der Taskleiste aktiv. Über „Komplett beenden“ oder Rechtsklick aufs Tasksymbol beendbar.");
                 }
                 return;
             }

@@ -7,13 +7,16 @@
     <authors>Tiktakticus (chrisbinda99-a11y)</authors>
     <owners>Tiktakticus</owners>
     <projectUrl>https://github.com/chrisbinda99-a11y/AegisHorizon</projectUrl>
+    <projectSourceUrl>https://github.com/chrisbinda99-a11y/AegisHorizon</projectSourceUrl>
+    <packageSourceUrl>https://github.com/chrisbinda99-a11y/AegisHorizon/tree/main/release/chocolatey</packageSourceUrl>
     <licenseUrl>https://github.com/chrisbinda99-a11y/AegisHorizon/blob/main/LICENSE</licenseUrl>
-    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <copyright>Copyright (c) 2026 Tiktakticus (chrisbinda99-a11y). All Rights Reserved.</copyright>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <docsUrl>https://github.com/chrisbinda99-a11y/AegisHorizon/blob/main/docs/MANUAL_EN.md</docsUrl>
     <bugTrackerUrl>https://github.com/chrisbinda99-a11y/AegisHorizon/issues</bugTrackerUrl>
     <tags>privacy security dns-blackhole wireguard pc-doctor bsi-sisyphus cis-benchmark zero-telemetry rollback</tags>
     <summary>Zero-telemetry Windows suite: BSI/CIS privacy, PC Doctor (TRIM-only), browser policies (Tor untouched), WireGuard &amp; local AI DNS blackhole with 1-click rollback</summary>
-    <description>AegisHorizon — Ultimate System &amp; Network Suite is a 100% offline-first, zero-telemetry open-source command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy (BSI SiSyPHuS / CIS Level 1), scientific PC maintenance (S.M.A.R.T./NVMe, TRIM-only SSDs, DISM/SFC, WHQL, Game Mode, NIST SP 800-88 Rev. 2), official browser enterprise policies (Chrome, Edge, Firefox, Brave, Vivaldi, Opera — Tor Browser strictly untouched), WireGuard® &amp; WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole (Shannon entropy + N-gram DGA analysis under 2 ms, CNAME-cloaking protection, Zero-Breakage whitelist) backed by atomic 1-click rollback.</description>
+    <description>AegisHorizon — Ultimate System &amp; Network Suite is a 100% offline-first, zero-telemetry proprietary command center for Windows 10 and Windows 11 that consolidates evidence-based OS privacy (BSI SiSyPHuS / CIS Level 1), scientific PC maintenance (S.M.A.R.T./NVMe, TRIM-only SSDs, DISM/SFC, WHQL, selectable hardware firmware audit with Anti-Brick guard, Game Mode, NIST SP 800-88 Rev. 2), official browser enterprise policies (Chrome, Edge, Firefox, Brave, Vivaldi, Opera — Tor Browser strictly untouched), WireGuard® &amp; WFP kill-switch coordination with RFC1918 split-LAN exceptions, and the 100% local Event Horizon AI DNS Blackhole (Shannon entropy + N-gram DGA analysis under 2 ms, CNAME-cloaking protection, Zero-Breakage whitelist) backed by atomic 1-click rollback.</description>
     <releaseNotes>https://github.com/chrisbinda99-a11y/AegisHorizon/blob/main/CHANGELOG.md</releaseNotes>
   </metadata>
   <files>

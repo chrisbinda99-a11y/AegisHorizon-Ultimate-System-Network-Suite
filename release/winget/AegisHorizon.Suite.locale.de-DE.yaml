@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.locale.1.6.0.schema.json
 PackageIdentifier: AegisHorizon.Suite
 PackageVersion: 1.0.0
 PackageLocale: de-DE
@@ -6,11 +7,11 @@ PublisherUrl: https://github.com/chrisbinda99-a11y
 PublisherSupportUrl: https://github.com/chrisbinda99-a11y/AegisHorizon/issues
 PackageName: AegisHorizon — Ultimate System & Network Suite
 PackageUrl: https://github.com/chrisbinda99-a11y/AegisHorizon
-License: MIT
+License: Proprietary (All Rights Reserved)
 LicenseUrl: https://github.com/chrisbinda99-a11y/AegisHorizon/blob/main/LICENSE
 ShortDescription: Null-Telemetrie Windows-Suite: BSI/CIS Datenschutz, PC-Doktor (nur TRIM), Browser-Policies (Tor unverändert), WireGuard & lokales KI-DNS-Blackhole mit Rollback.
 Description: >-
-  AegisHorizon — Ultimate System & Network Suite ist eine 100 % offline-fähige, telemetriefreie Open-Source-Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer Oberfläche vereint. Statt riskanter Registry-Cleaner, SSD-Defragmentierung oder blindem Abschalten von Defender und Windows Update folgt AegisHorizon BSI SiSyPHuS, CIS Benchmark Level 1, Microsoft Learn und NIST SP 800-88 Rev. 2 mit zentralem UnifiedRecoveryCoordinator. Enthält 1-Klick-Auto-Pilot mit Live-Vorschau, editionsbewussten Datenschutz (Home/Pro/Enterprise), S.M.A.R.T./NVMe-Diagnose, nur TRIM auf SSDs, DISM/SFC, WHQL-Prüfung, Game-Modus, offizielle Browser-Enterprise-Policies (Tor Browser strikt unverändert), WireGuard/WFP-Kill-Switch mit Split-LAN sowie das 100 % lokale Event Horizon AI DNS-Blackhole (Shannon-Entropie < 2 ms, CNAME-Cloaking-Filter, Zero-Breakage-Whitelist).
+  AegisHorizon — Ultimate System & Network Suite ist eine 100 % offline-fähige, telemetriefreie proprietäre Kommandozentrale für Windows 10 und Windows 11, die evidenzbasierten System-Datenschutz, wissenschaftliche PC-Wartung, Browser-Härtung und moderne Netzwerksicherheit konfliktfrei unter einer Oberfläche vereint. Statt riskanter Registry-Cleaner, SSD-Defragmentierung oder blindem Abschalten von Defender und Windows Update folgt AegisHorizon BSI SiSyPHuS, CIS Benchmark Level 1, Microsoft Learn und NIST SP 800-88 Rev. 2 mit zentralem UnifiedRecoveryCoordinator. Enthält 1-Klick-Auto-Pilot mit Live-Vorschau, editionsbewussten Datenschutz (Home/Pro/Enterprise), S.M.A.R.T./NVMe-Diagnose, nur TRIM auf SSDs, DISM/SFC, WHQL-Prüfung, Game-Modus, offizielle Browser-Enterprise-Policies (Tor Browser strikt unverändert), WireGuard/WFP-Kill-Switch mit Split-LAN sowie das 100 % lokale Event Horizon AI DNS-Blackhole (Shannon-Entropie < 2 ms, CNAME-Cloaking-Filter, Zero-Breakage-Whitelist).
 Tags:
   - datenschutz
   - sicherheit
